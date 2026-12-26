@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <title>Фон — Lostik</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #191817; color: #dbd6d0; font: 12px/1.5 Tahoma, Arial, sans-serif; }
+    .drop {
+      height: 100%; box-sizing: border-box; padding: 18px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 10px; text-align: center;
+      border: 1px solid #35312e; margin: 10px; border-radius: 8px; background: #211f1e;
+    }
+    .drop.over { border-color: #c0a6a0; background: #2a2523; }
+    .t { font-size: 13px; font-weight: 700; }
+    .s { color: #968f88; font-size: 11px; max-width: 260px; }
+    button {
+      margin-top: 4px; padding: 6px 14px; border-radius: 5px; cursor: pointer;
+      border: 1px solid #c0a6a0; background: #c0a6a0; color: #191817; font: inherit; font-weight: 700;
+    }
+    button:hover { filter: brightness(1.08); }
+    .hint { color: #6f6862; font-size: 10px; }
+  </style>
+</head>
+<body>
+  <div class="drop" id="drop">
+    <div class="t" id="title">Фоновое изображение</div>
+    <div class="s" id="status">Выберите картинку или перетащите её сюда</div>
+    <button type="button" id="pick">Выбрать файл</button>
+    <input type="file" id="file" accept="image/*" multiple hidden />
+    <div class="hint">Файл остаётся на вашем устройстве</div>
+  </div>
+  <script src="palette.js"></script>
+  <script src="guard.js"></script>
+  <script src="picker.js"></script>
+</body>
+</html>

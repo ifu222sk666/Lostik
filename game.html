@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lostik Farm — ферма</title>
+  <link rel="icon" href="icons/icon32.png" />
+  <link rel="stylesheet" href="game.css" />
+</head>
+<body data-phase="day">
+  <div id="sky" aria-hidden="true">
+    <div class="stars"></div>
+    <div class="orb"></div>
+    <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+    <svg class="hills" viewBox="0 0 1440 260" preserveAspectRatio="none">
+      <path class="h-far" d="M0 140 C180 70 340 90 520 130 C700 170 860 70 1040 90 C1220 110 1330 150 1440 120 L1440 260 L0 260Z"/>
+      <path class="h-near" d="M0 190 C200 130 360 170 560 190 C760 210 900 140 1100 160 C1260 176 1360 210 1440 190 L1440 260 L0 260Z"/>
+    </svg>
+  </div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <header class="top">
+    <div class="logo"><span class="snow">❄</span> lostik farm <small>ファーム</small></div>
+    <div class="stats">
+      <span class="chip" title="Монеты">🪙 <b id="coins">0</b></span>
+      <span class="chip" title="Кристаллы">💎 <b id="gems">0</b></span>
+      <div class="lv" title="Уровень и опыт"><span>Ур. <b id="lvl">1</b></span><i class="xpbar"><u id="xp"></u></i><em id="xpTxt"></em></div>
+    </div>
+    <div class="top-actions">
+      <button class="pill" id="btnDaily" type="button">🎁 Бонус</button>
+      <button class="pill ico" id="btnSound" type="button" title="Звук">🔊</button>
+      <button class="pill ico" id="btnSettings" type="button" title="Образ и настройки">⚙</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="col left">
+      <section class="card mascot-card">
+        <div class="bubble" id="bubble"><b id="mName">Лостик</b><span id="bubbleText">Привет! Давай заведём ферму? 🌸</span></div>
+        <svg id="mascot" viewBox="0 0 220 260" data-mood="neutral" data-ears="none" data-ribbon="on" role="img" aria-label="Лостик">
+          <defs>
+            <radialGradient id="iris" cx="50%" cy="36%" r="72%"><stop offset="0" stop-color="#fff"/><stop offset=".28" style="stop-color:var(--eye)"/><stop offset="1" stop-color="#3b2a66"/></radialGradient>
+            <linearGradient id="dressG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffafc"/><stop offset="1" stop-color="#efd3e8"/></linearGradient>
+          </defs>
+          <g class="m-bob">
+            <path class="m-hairback" d="M50 108 C34 172 46 234 74 254 L146 254 C174 234 186 172 170 108 Z"/>
+            <g class="m-ears m-cat"><path class="hair" d="M60 66 L56 20 L98 50 Z"/><path d="M66 56 L64 34 L84 49 Z" fill="#ffb3c8"/><path class="hair" d="M160 66 L164 20 L122 50 Z"/><path d="M154 56 L156 34 L136 49 Z" fill="#ffb3c8"/></g>
+            <g class="m-ears m-fox"><path class="hair" d="M58 70 L48 8 L102 48 Z"/><path d="M62 58 L56 26 L86 48 Z" fill="#fff4f8"/><path class="hair" d="M162 70 L172 8 L118 48 Z"/><path d="M158 58 L164 26 L134 48 Z" fill="#fff4f8"/></g>
+            <path d="M76 176 Q110 160 144 176 L156 254 L64 254 Z" fill="url(#dressG)"/>
+            <path d="M92 172 L110 196 L128 172 Q110 164 92 172Z" style="fill:var(--ribbonc)"/>
+            <rect x="99" y="148" width="22" height="30" rx="9" fill="#ffe3d6"/>
+            <ellipse cx="110" cy="104" rx="57" ry="55" fill="#ffe6da"/>
+            <ellipse cx="72" cy="134" rx="11" ry="6.5" fill="#ff8fb0" opacity=".5"/>
+            <ellipse cx="148" cy="134" rx="11" ry="6.5" fill="#ff8fb0" opacity=".5"/>
+            <g class="m-eyes">
+              <g transform="translate(83 113)"><g class="m-eye"><ellipse rx="13" ry="17" fill="url(#iris)"/><ellipse rx="5" ry="9" fill="#2a1740" opacity=".85"/><circle cx="-4" cy="-6" r="4.2" fill="#fff"/><circle cx="4" cy="6" r="2" fill="#fff" opacity=".9"/><path d="M-15 -9 Q0 -24 15 -9" fill="none" stroke="#3b2a55" stroke-width="3.2" stroke-linecap="round"/></g></g>
+              <g transform="translate(137 113)"><g class="m-eye"><ellipse rx="13" ry="17" fill="url(#iris)"/><ellipse rx="5" ry="9" fill="#2a1740" opacity=".85"/><circle cx="-4" cy="-6" r="4.2" fill="#fff"/><circle cx="4" cy="6" r="2" fill="#fff" opacity=".9"/><path d="M-15 -9 Q0 -24 15 -9" fill="none" stroke="#3b2a55" stroke-width="3.2" stroke-linecap="round"/></g></g>
+            </g>
+            <path class="mo mo-n" d="M101 142 Q110 149 119 142" fill="none" stroke="#b5546f" stroke-width="2.6" stroke-linecap="round"/>
+            <path class="mo mo-h" d="M99 139 Q110 160 121 139 Q110 144 99 139Z" fill="#ff6f93" stroke="#b5546f" stroke-width="2" stroke-linejoin="round"/>
+            <path class="mo mo-s" d="M102 148 Q110 140 118 148" fill="none" stroke="#b5546f" stroke-width="2.6" stroke-linecap="round"/>
+            <ellipse class="mo mo-w" cx="110" cy="146" rx="5" ry="6.5" fill="#ff6f93" stroke="#b5546f" stroke-width="2"/>
+            <path class="m-bangs" d="M50 110 C46 56 92 34 114 38 C152 42 172 76 170 110 C162 86 148 76 128 78 C120 94 104 96 96 80 C80 84 62 92 50 110Z"/>
+            <path class="m-lock" d="M52 108 C42 134 44 160 54 182 C64 160 64 132 62 112Z"/>
+            <path class="m-lock" d="M168 108 C178 134 176 160 166 182 C156 160 156 132 158 112Z"/>
+            <path class="m-ahoge" d="M108 40 C98 16 124 10 126 26 C116 20 110 28 116 42Z"/>
+            <g class="m-ribbon"><path d="M150 54 L176 40 L174 70 Z" style="fill:var(--ribbonc)"/><path d="M150 54 L128 38 L126 68 Z" style="fill:var(--ribbonc)"/><circle cx="150" cy="54" r="7" fill="#fff" opacity=".85"/></g>
+          </g>
+        </svg>
+        <div class="m-tag"><span id="mTitle">Хозяйка фермы</span><button class="link" id="btnTalk" type="button">Поболтать</button></div>
+      </section>
+      <section class="card info-card">
+        <div class="row"><span>🕒 <b id="clockTxt">—</b></span><span id="phaseTxt">День</span></div>
+        <div class="row"><span>☁ Погода</span><b id="weatherTxt">Ясно</b></div>
+        <div class="row"><span>🌾 Урожая собрано</span><b id="stHarv">0</b></div>
+        <div class="row"><span>💰 Заработано</span><b id="stEarn">0</b></div>
+        <div class="row"><span>🔥 Серия дней</span><b id="stStreak">0</b></div>
+      </section>
+    </aside>
+
+    <section class="col center">
+      <nav class="tabs" data-group="center">
+        <button type="button" data-tab="field" class="on">🌾 Поле</button>
+        <button type="button" data-tab="yard">🐔 Двор</button>
+        <button type="button" data-tab="kitchen">🍳 Кухня</button>
+      </nav>
+      <div class="card pane" data-pane="field">
+        <div class="tools" id="tools"></div>
+        <div class="field" id="field"></div>
+        <div class="hint" id="fieldHint">Выберите семена и нажмите на грядку. Поливайте — растёт быстрее ✨</div>
+      </div>
+      <div class="card pane" data-pane="yard" hidden>
+        <div class="pen" id="pen"></div>
+        <div class="animals" id="animals"></div>
+      </div>
+      <div class="card pane" data-pane="kitchen" hidden>
+        <div class="slots" id="slots"></div>
+        <div class="recipes" id="recipes"></div>
+      </div>
+    </section>
+
+    <aside class="col right">
+      <nav class="tabs small" data-group="right">
+        <button type="button" data-tab="barn" class="on">📦 Амбар</button>
+        <button type="button" data-tab="orders">📜 Заказы</button>
+        <button type="button" data-tab="upg">⬆ Улучшения</button>
+        <button type="button" data-tab="ach">🏆 Награды</button>
+      </nav>
+      <div class="card pane" data-pane="barn"><div class="cap-line"><span id="capTxt"></span><button class="link" id="btnSellAll" type="button">Продать всё</button></div><div class="list" id="barn"></div></div>
+      <div class="card pane" data-pane="orders" hidden><div class="list" id="orders"></div></div>
+      <div class="card pane" data-pane="upg" hidden><div class="list" id="upgrades"></div></div>
+      <div class="card pane" data-pane="ach" hidden><div class="list" id="achs"></div></div>
+    </aside>
+  </main>
+
+  <div id="toasts" aria-live="polite"></div>
+
+  <div class="modal" id="mDaily" hidden>
+    <div class="sheet">
+      <button class="x" data-close type="button" aria-label="Закрыть">×</button>
+      <h2>🎁 Ежедневный бонус</h2>
+      <p class="muted">Заходите каждый день — серия растёт, награда тоже.</p>
+      <div class="days" id="days"></div>
+      <button class="btn big" id="btnClaim" type="button">Забрать</button>
+    </div>
+  </div>
+
+  <div class="modal" id="mSettings" hidden>
+    <div class="sheet wide">
+      <button class="x" data-close type="button" aria-label="Закрыть">×</button>
+      <h2>⚙ Образ и настройки</h2>
+      <div class="grid2">
+        <div>
+          <h3>Имя героини</h3>
+          <input id="inName" class="input" maxlength="16" />
+          <h3>Цвет волос</h3>
+          <div class="swatches" id="hairs"></div>
+          <h3>Ушки</h3>
+          <div class="seg" id="earsSeg"></div>
+          <h3>Бантик</h3>
+          <label class="check"><input type="checkbox" id="inRibbon" /> Показывать бантик</label>
+        </div>
+        <div>
+          <h3>Сохранение</h3>
+          <p class="muted">Прогресс хранится в браузере и копится даже когда игра закрыта.</p>
+          <div class="row-btns"><button class="btn" id="btnExport" type="button">Экспорт</button><button class="btn" id="btnImport" type="button">Импорт</button></div>
+          <textarea id="saveBox" class="input" rows="5" spellcheck="false" placeholder="Сюда попадёт или отсюда загрузится сохранение"></textarea>
+          <div class="row-btns"><button class="btn danger" id="btnReset" type="button">Сбросить прогресс</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+/* Lostik — мягкий чёрный.
+   Сайт строит оформление на CSS-переменных, поэтому переопределяем только палитру,
+   не затрагивая вёрстку. Цвета подобраны без чистого #000 и без ослепительно белого текста. */
+
+html[data-lostik-dark="on"],
+html[data-lostik-dark="soft"] {
+  color-scheme: dark !important;
+  --color-paper: #151515 !important;
+  --color-paper-2: #1c1c1c !important;
+  --color-paper-3: #242424 !important;
+  --color-ink: #d2cec9 !important;
+  --color-ink-2: #bcb7b2 !important;
+  --color-muted: #9a9590 !important;
+  --color-rule: #33312f !important;
+  --color-field: #55514e !important;
+  --color-accent: #c0a6a0 !important;
+  --color-accent-hover: #d2bbb5 !important;
+  --color-accent-ink: #171414 !important;
+  --color-control: #4b4242 !important;
+  --color-control-hover: #5c5151 !important;
+  --color-mast: #1a1919 !important;
+  --color-heading: #232221 !important;
+  --color-heading-ink: #c6c1bc !important;
+  --color-selected: #262322 !important;
+  --color-focus: #c0a6a0 !important;
+  --color-focus-shadow: #c0a6a033 !important;
+  --color-online: #8ba793 !important;
+  --color-error: #c9928a !important;
+  --color-error-paper: #2a201f !important;
+  --color-error-rule: #6b4c48 !important;
+  --color-disabled: #8b8682 !important;
+  --color-disabled-paper: #201f1e !important;
+  --avatar-paper: #262423 !important;
+  --avatar-ink: #b9a39e !important;
+  --avatar-rule: var(--color-rule) !important;
+  --color-warning-paper: #26231d !important;
+  --color-warning-ink: #c9b795 !important;
+  --color-warning-rule: #63563f !important;
+  --color-notice-paper: #1c1c1c !important;
+  --color-shadow: #0008 !important;
+  --color-backdrop: #050505c9 !important;
+  --color-badge: #3b3635 !important;
+  --color-badge-ink: #d6d1cd !important;
+  --link: var(--color-accent) !important;
+  --border: var(--color-rule) !important;
+  --heading: var(--color-heading) !important;
+  --muted: var(--color-muted) !important;
+  --surface: var(--color-paper-2) !important;
+  --danger: var(--color-error) !important;
+}
+
+/* Ещё более приглушённый вариант: темнее фон и мягче контраст текста */
+html[data-lostik-dark="soft"] {
+  --color-paper: #101010 !important;
+  --color-paper-2: #161616 !important;
+  --color-paper-3: #1d1d1d !important;
+  --color-ink: #c2beb9 !important;
+  --color-ink-2: #aaa5a0 !important;
+  --color-muted: #8a8580 !important;
+  --color-rule: #2b2928 !important;
+  --color-field: #474442 !important;
+  --color-accent: #a68f8a !important;
+  --color-accent-hover: #b9a29c !important;
+  --color-mast: #141414 !important;
+  --color-heading: #1c1b1a !important;
+  --color-heading-ink: #b5b0ab !important;
+  --color-selected: #201e1d !important;
+  --color-focus: #a68f8a !important;
+  --color-focus-shadow: #a68f8a2b !important;
+  --avatar-paper: #201e1d !important;
+  --color-badge: #322e2d !important;
+  --color-badge-ink: #c6c1bc !important;
+}
+
+/* Пара жёстко заданных цветов в вёрстке сайта, которые иначе остаются розовыми/белыми */
+html[data-lostik-dark="on"] .transport,
+html[data-lostik-dark="soft"] .transport {
+  color: #171414 !important;
+}
+
+html[data-lostik-dark="on"] .remove-choice-confirm .danger,
+html[data-lostik-dark="soft"] .remove-choice-confirm .danger {
+  color: #e0cfcc !important;
+  background: #4a2f2e !important;
+  border-color: #65423f !important;
+}
+
+html[data-lostik-dark="on"] .play,
+html[data-lostik-dark="soft"] .play {
+  color: #d2cec9 !important;
+  background: #3d3436ea !important;
+  border-color: #b9a39e !important;
+}
+
+/* «Телефонный» режим сайта тоже имеет собственные переменные */
+html[data-lostik-dark="on"] .phone,
+html[data-lostik-dark="soft"] .phone {
+  --color-paper: #151515 !important;
+  --color-ink: #d2cec9 !important;
+  --color-muted: #9a9590 !important;
+  --color-accent: #c0a6a0 !important;
+  --color-rule: #33312f !important;
+  --well: #3a3234 !important;
+  --stroke: #3a3635 !important;
+  --tray: linear-gradient(#1e1d1d, #181818) !important;
+  --rim: #0a0a0a !important;
+  --soft: linear-gradient(#262423, #1c1b1a) !important;
+  --field: #1a1a1a !important;
+  --inset: #111111 !important;
+  --top: linear-gradient(#272324, #1f1c1d 49%, #1a1819 50%, #161414) !important;
+  --bevel: linear-gradient(#302a2c, #282324 49%, #211d1f 50%, #1b1819) !important;
+  --border: #3b3435 !important;
+}
+
+html[data-lostik-dark="soft"] .phone {
+  --color-paper: #101010 !important;
+  --color-ink: #c2beb9 !important;
+  --color-muted: #8a8580 !important;
+  --color-accent: #a68f8a !important;
+  --color-rule: #2b2928 !important;
+  --top: linear-gradient(#1f1c1d, #191718 49%, #151314 50%, #111010) !important;
+  --bevel: linear-gradient(#262223, #201c1e 49%, #1b1819 50%, #161414) !important;
+}
+
+html[data-lostik-dark="on"] .phone .phone-title,
+html[data-lostik-dark="on"] .phone .phone-tool,
+html[data-lostik-dark="on"] .phone .phone-tool svg,
+html[data-lostik-dark="on"] .phone .notification-trigger,
+html[data-lostik-dark="on"] .phone .back-slot .route-back,
+html[data-lostik-dark="soft"] .phone .phone-title,
+html[data-lostik-dark="soft"] .phone .phone-tool,
+html[data-lostik-dark="soft"] .phone .phone-tool svg,
+html[data-lostik-dark="soft"] .phone .notification-trigger,
+html[data-lostik-dark="soft"] .phone .back-slot .route-back {
+  color: #d2cec9 !important;
+  text-shadow: none !important;
+}
+
+html[data-lostik-dark="on"] .phone-bar .selected,
+html[data-lostik-dark="soft"] .phone-bar .selected,
+html[data-lostik-dark="on"] .phone-bar .selected svg,
+html[data-lostik-dark="soft"] .phone-bar .selected svg {
+  color: #c0a6a0 !important;
+}
+
+html[data-lostik-dark="on"] .phone-bar .selected:before,
+html[data-lostik-dark="soft"] .phone-bar .selected:before {
+  background: linear-gradient(#ffffff12, #c0a6a014) !important;
+  box-shadow: inset 0 0 0 1px #ffffff14 !important;
+}
+
+html[data-lostik-dark="on"] .phone-bar svg,
+html[data-lostik-dark="soft"] .phone-bar svg {
+  filter: none !important;
+}
+
+html[data-lostik-dark="on"] .phone-toast,
+html[data-lostik-dark="soft"] .phone-toast {
+  color: #d2cec9 !important;
+  background: #2e2929f5 !important;
+}
