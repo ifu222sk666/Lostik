@@ -19,6 +19,7 @@
 - Firefox: `about:debugging#/runtime/this-firefox` → «Загрузить временное дополнение…» → `manifest.json`.
 - Проверка манифеста и путей: `node -e "JSON.parse(require('fs').readFileSync('manifest.json'))"` и `git grep` по ссылкам на файлы.
 - Сборка: `bash scripts/build.sh` → `dist/lostik-chrome-<version>.zip`, `dist/lostik-firefox-<version>-unsigned.xpi`, `dist/firefox-source/`, `dist/chrome-source/`.
+- Уникальный Firefox ID для форка/подписи: `GECKO_ID=... bash scripts/build.sh` или repository variable `GECKO_ID` в Actions (иначе берётся `browser_specific_settings.gecko.id` из `manifest.json`).
 - Линт Firefox-пакета: `npx web-ext lint --source-dir dist/firefox-source`.
 - CI: `.github/workflows/build.yml` собирает пакеты на push/PR, подписывает Firefox XPI через AMO на `workflow_dispatch` и тегах `v*` (секреты `AMO_API_KEY`, `AMO_API_SECRET`) и прикрепляет подписанный XPI к GitHub Release на теге.
 

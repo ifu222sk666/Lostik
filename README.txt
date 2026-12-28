@@ -132,4 +132,7 @@ extension → Run workflow) или при пуше тега вида v*.
 (ключи API с addons.mozilla.org). По умолчанию канал unlisted: подписанный XPI
 прикрепляется к GitHub Release на теге v* и его можно установить в обычном
 Firefox через about:addons → шестерёнка → «Установить дополнение из файла…».
+Если gecko.id из манифеста уже занят на AMO (ошибка Duplicate add-on ID),
+задайте свой уникальный ID переменной репозитория GECKO_ID (Settings → Variables)
+или локально: GECKO_ID=lostik-themes-имя@example.org bash scripts/build.sh.
 Локальная сборка: bash scripts/build.sh (результаты в dist/).
