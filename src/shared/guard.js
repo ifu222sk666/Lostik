@@ -137,5 +137,5 @@
     }
   }
 
-  globalThis.LostikGuard = { signState, verifyState, plausible, levelOf, xpNeed, encodeProfile, decodeProfile, _sha256: sha256, _hmac: hmac, _hex: hex, _enc: enc, canon };
+  globalThis.LostikGuard = { sign, same, b64enc, b64dec, signState, verifyState, plausible, levelOf, xpNeed, encodeProfile, decodeProfile, _sha256: sha256, _hmac: hmac, _hex: hex, _enc: enc, canon };
 })();

@@ -6,8 +6,8 @@
 
 - `manifest.json` — общий манифест для Chrome и Firefox (`browser_specific_settings.gecko`).
 - `icons/` — иконки 16/32/48/128 px.
-- `src/shared/` — общие скрипты: `palette.js`, `guard.js`, `farm.js`, `panel-ui.js`.
-- `src/content/` — контент-скрипты и стили для сайта: `content.js`, `content.css`, `pets.js`, `snow.js`, `dark.css` (legacy).
+- `src/shared/` — общие скрипты: `palette.js`, `guard.js`, `player.js`, `farm.js`, `casino.js`, `arcade.js`, `panel-ui.js`.
+- `src/content/` — контент-скрипты и стили для сайта: `content.js`, `content.css`, `pets.js`, `snow.js`, `lens.js`, `dark.css` (legacy).
 - `src/popup/` — всплывающая панель (`popup.html`, `popup.js`).
 - `src/picker/` — окно выбора файлов (`picker.html`, `picker.js`).
 - `src/game/` — отдельная страница фермы (`game.html`, `game.css`, `game.js`).

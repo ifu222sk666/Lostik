@@ -8,13 +8,19 @@
 
   let siteDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
   let state = T.normalize(T.DEFAULTS);
+  let popupTimer = 0, lastPopupSave = 0;
 
   const ui = UI.create(root, {
     allowFabToggle: true,
-    onChange: (next) => {
+    onChange: (next, meta) => {
       state = T.normalize(next);
-      ui.sync(state, siteDark);
-      chrome.storage.local.set({ [T.STORAGE_KEY]: state });
+      clearTimeout(popupTimer);
+      const go = () => {
+        popupTimer = 0; lastPopupSave = Date.now();
+        chrome.storage.local.set({ [T.STORAGE_KEY]: state });
+        ui.sync(state, siteDark);
+      };
+      if (meta && meta.live) popupTimer = setTimeout(go, 300); else go();
     },
     openPetPicker: () => {
       if (!chrome.windows || !chrome.windows.create) return;
@@ -64,16 +70,17 @@
     });
   }
 
-  chrome.storage.local.get(null, (data) => {
+  T.ensureStandard(() => chrome.storage.local.get(null, (data) => {
     state = T.migrateLegacy(data);
     if (!(T.STORAGE_KEY in data)) {
       chrome.storage.local.set({ [T.STORAGE_KEY]: state });
     }
     ui.sync(state, siteDark);
-  });
+  }));
 
   chrome.storage.onChanged.addListener((changes, area) => {
     if (area === 'local' && T.STORAGE_KEY in changes) {
+      if (popupTimer || Date.now() - lastPopupSave < 1500) return;
       state = T.normalize(changes[T.STORAGE_KEY].newValue);
       ui.sync(state, siteDark);
     }

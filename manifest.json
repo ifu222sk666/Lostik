@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Lostik — Темы и кастомизация",
-  "version": "2.9.0",
+  "version": "3.3.0",
   "description": "Смена тем, цветовая палитра, цвет текста и акцентов для lostik.net с минималистичной панелью, своими питомцами, настройками панели, снегом на сайте, конфигами и мини-игрой «Ферма».",
   "permissions": ["storage", "unlimitedStorage"],
   "action": {
@@ -32,10 +32,14 @@
       "js": [
         "src/shared/palette.js",
         "src/shared/guard.js",
+        "src/shared/player.js",
         "src/shared/farm.js",
+        "src/shared/casino.js",
+        "src/shared/arcade.js",
         "src/shared/panel-ui.js",
         "src/content/pets.js",
         "src/content/snow.js",
+        "src/content/lens.js",
         "src/content/content.js"
       ],
       "run_at": "document_start",

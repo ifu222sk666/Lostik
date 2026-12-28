@@ -64,7 +64,7 @@
   function apply(next, opts) {
     const options = opts || {};
     state = T.normalize(next);
-    writeCache(state);
+    if (!options.live) writeCache(state);
 
     const root = document.documentElement;
     if (!root) return;
@@ -73,8 +73,13 @@
       const activeTheme = state.enabled && state.preset !== 'site';
       const activeBg = state.enabled && !!state.bgImage;
       const built = T.buildCss(state, currentSiteDark());
-      const css = (activeTheme ? built.css : '') + (activeBg ? ('\n' + (built.bgCss || '')) : '');
-      ensureStyle().textContent = css;
+      const css = activeTheme ? built.css : '';
+      const st = ensureStyle();
+      if (st.textContent !== css) st.textContent = css;
+      const bgCss = activeBg ? (built.bgCss || '') : '';
+      let bgEl = document.getElementById(STYLE_ID + '-bg');
+      if (!bgEl) { bgEl = document.createElement('style'); bgEl.id = STYLE_ID + '-bg'; (document.head || document.documentElement).appendChild(bgEl); }
+      if (bgEl.textContent !== bgCss) bgEl.textContent = bgCss;
       root.setAttribute('data-lostik-theme', activeTheme ? 'on' : 'off');
       root.setAttribute('data-lostik-bg', activeBg ? 'on' : 'off');
 
@@ -85,6 +90,7 @@
         root.removeAttribute('data-lostik-theme');
       }
       syncFab();
+      if (fabPanel) fabPanel.dataset.anim = state.animations === false ? 'off' : 'on';
     } finally {
       applying = false;
     }
@@ -126,25 +132,57 @@
     save(T.normalize({ ...state, ...patch }));
   }
 
-  function save(next) {
-    apply(next);
+  // Применяем сразу, а запись в хранилище и полную синхронизацию панели откладываем:
+  // иначе при перетаскивании ползунка каждый шаг пишет всё состояние (с картинками) и возвращает значения ползунков.
+  let saveTimer = 0, lastSaveAt = 0, liveRaf = 0, liveNext = null, lastLive = 0;
+  function flushSave() {
+    clearTimeout(saveTimer); saveTimer = 0;
+    lastSaveAt = Date.now();
     if (chrome.storage && chrome.storage.local) {
       chrome.storage.local.set({ [T.STORAGE_KEY]: state });
     }
+  }
+  function save(next, meta) {
+    if (!(meta && meta.live)) {
+      if (liveRaf) { clearTimeout(liveRaf); liveRaf = 0; }
+      apply(next);
+      flushSave();
+      return;
+    }
+    // ползунок тянут: применяем не чаще кадра, пишем в хранилище и синхронизируем панель после паузы
+    liveNext = next;
+    state = T.normalize(next);
+    if (!liveRaf) {
+      const wait = Math.max(0, 40 - (performance.now() - lastLive));
+      liveRaf = setTimeout(() => { liveRaf = 0; lastLive = performance.now(); apply(liveNext, { skipSync: true, live: true }); }, wait);
+    }
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => {
+      if (liveRaf) { clearTimeout(liveRaf); liveRaf = 0; }
+      apply(state, { skipSync: true });
+      flushSave();
+      if (panelUi) panelUi.sync(state, currentSiteDark());
+    }, 350);
   }
 
   // ---- панель на странице (Shadow DOM) --------------------------------------
 
   const FAB_CSS = `
 :host { all: initial; }
+.lt-pop[data-anim="off"], .lt-pop[data-anim="off"]::backdrop { transition: none !important; animation: none !important; }
 .lt-fab {
   position: absolute; right: 0; bottom: 0; width: 34px; height: 34px;
-  border-radius: 50%; border: 1px solid rgba(128,128,128,.3); cursor: pointer;
+  border-radius: 8px; border: 1px solid rgba(128,128,128,.3); cursor: pointer;
   display: flex; align-items: center; justify-content: center;
   background: #1a1918; color: #d8c4be; box-shadow: 0 2px 10px #0004;
   transition: transform .25s, box-shadow .25s, background .25s;
 }
-.lt-fab:hover { transform: translateY(-2px) rotate(20deg); box-shadow: 0 5px 16px #0006; }
+.lt-fab:hover { background: #26241f; }
+.lt-lens { position: absolute; right: 42px; bottom: 0; width: 34px; height: 34px; border-radius: 8px; border: 1px solid rgba(128,128,128,.3); cursor: pointer; display: flex; align-items: center; justify-content: center; background: #1a1918; color: #d8c4be; box-shadow: 0 2px 10px #0004; padding: 0; }
+.lt-lens:hover { background: #26241f; }
+.lt-lens[aria-pressed="true"] { background: #d2b6b0; color: #171414; }
+.lt-lens svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
+.lt-lens:focus-visible { outline: 2px solid #c0a6a0; outline-offset: 2px; }
 .lt-fab:focus-visible { outline: 2px solid #c0a6a0; outline-offset: 2px; }
 .lt-fab svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; }
 .host-bar .lt-fab { bottom: 56px; }
@@ -154,15 +192,15 @@ dialog.lt-pop {
   overscroll-behavior: contain;
   position: fixed; inset: 0; margin: auto; padding: 0; border: 1px solid rgba(255,255,255,.1);
   width: min(800px, calc(100vw - 24px)); max-width: none; height: fit-content; max-height: calc(100vh - 24px);
-  overflow: hidden; border-radius: 20px; background: #141312; color: #dbd6d0;
-  box-shadow: 0 28px 90px #000b, 0 0 0 1px #0004;
-  opacity: 0; transform: translateY(16px) scale(.96);
-  transition: transform .45s cubic-bezier(.2,.9,.25,1.1), opacity .3s ease, width .5s cubic-bezier(.2,.8,.2,1);
+  overflow: hidden; border-radius: 8px; background: #141312; color: #dbd6d0;
+  box-shadow: 0 10px 40px #0009;
+  opacity: 0; transform: translateY(6px);
+  transition: transform .18s ease-out, opacity .15s ease;
 }
 /* при открытии игры окно плавно расширяется */
 dialog.lt-pop.lt-game { width: min(1120px, calc(100vw - 24px)); --lt-h: min(760px, calc(100vh - 28px)); }
 dialog.lt-pop.show { opacity: 1; transform: none; }
-dialog.lt-pop::backdrop { background: rgba(8,8,10,.58); backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px); opacity: 0; transition: opacity .3s ease; }
+dialog.lt-pop::backdrop { background: rgba(8,8,10,.58); opacity: 0; transition: opacity .3s ease; }
 dialog.lt-pop.show::backdrop { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { dialog.lt-pop, dialog.lt-pop::backdrop, .lt-fab { transition: none; } }
 `;
@@ -305,6 +343,13 @@ dialog.lt-pop.show::backdrop { opacity: 1; }
 
     shadow.appendChild(fabPanel);
     shadow.appendChild(fab);
+    const lensBtn = document.createElement('button');
+    lensBtn.type = 'button'; lensBtn.className = 'lt-lens'; lensBtn.title = 'Лупа: приближать страницу колесом мыши';
+    lensBtn.setAttribute('aria-label', 'Лупа'); lensBtn.setAttribute('aria-pressed', 'false');
+    lensBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/><path d="M8 10.5h5M10.5 8v5"/></svg>';
+    lensBtn.addEventListener('click', (e) => { e.stopPropagation(); if (panelOpen) setOpen(false); if (globalThis.LostikLens) globalThis.LostikLens.toggle(); });
+    if (globalThis.LostikLens) globalThis.LostikLens.onChange((v) => lensBtn.setAttribute('aria-pressed', String(v)));
+    shadow.appendChild(lensBtn);
     return fabHost;
   }
 
@@ -313,7 +358,6 @@ dialog.lt-pop.show::backdrop { opacity: 1; }
     if (!host) return;
     host.style.display = state.showFab ? '' : 'none';
     host.classList.toggle('host-bar', !!document.querySelector('.phone-bar'));
-    if (panelUi) panelUi.sync(state, currentSiteDark());
   }
 
   // ---- инициализация --------------------------------------------------------
@@ -331,16 +375,15 @@ dialog.lt-pop.show::backdrop { opacity: 1; }
     rootObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   }
 
-  let barCheckPending = false;
+  let barTimer = 0;
   const bodyObserver = new MutationObserver(() => {
-    if (barCheckPending || !fabHost) return;
-    barCheckPending = true;
-    requestAnimationFrame(() => {
-      barCheckPending = false;
+    if (barTimer || !fabHost) return;
+    barTimer = setTimeout(() => {
+      barTimer = 0;
       const onBar = !!document.querySelector('.phone-bar');
       if (fabHost) fabHost.classList.toggle('host-bar', onBar);
       if (Pets) Pets.setAboveBar(onBar);
-    });
+    }, 400);
   });
   function onBodyReady() {
     ensureFab();
@@ -355,6 +398,7 @@ dialog.lt-pop.show::backdrop { opacity: 1; }
 
   chrome.storage.onChanged.addListener((changes, area) => {
     if (area !== 'local' || !(T.STORAGE_KEY in changes)) return;
+    if (saveTimer || Date.now() - lastSaveAt < 1500) return;
     apply(changes[T.STORAGE_KEY].newValue);
   });
 
@@ -364,7 +408,7 @@ dialog.lt-pop.show::backdrop { opacity: 1; }
     }
   });
 
-  chrome.storage.local.get(T.STORAGE_KEY, (data) => {
+  T.ensureStandard(() => chrome.storage.local.get(T.STORAGE_KEY, (data) => {
     const stored = data && data[T.STORAGE_KEY];
     if (stored) apply(T.migrateLegacy(data));
     else chrome.storage.local.get([T.STORAGE_KEY, 'lostikDarkEnabled', 'lostikDarkSoft'], (legacy) => {
@@ -374,5 +418,5 @@ dialog.lt-pop.show::backdrop { opacity: 1; }
         apply(migrated);
       }
     });
-  });
+  }));
 })();

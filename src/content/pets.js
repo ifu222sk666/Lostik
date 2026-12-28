@@ -4,6 +4,11 @@
   'use strict';
 
   const HOST_ID = 'lostik-pets-host';
+  const PHRASES = ['мяу?', 'я кушать хочу', 'ты чего тыкаешь', 'ня~', 'не буди меня', 'бип-боп', 'я не бегаю, я тренируюсь',
+    'дай печеньку', 'это мой угол', 'ыыы', 'хочу в отпуск', 'ты милый(ая)', 'пока ты тут, я бегу', 'снег вкусный?', 'пока-пока!',
+    'у меня лапки', 'я просто тут живу', 'щекотно!', 'ай!', 'кто тут главный? я', 'мне скучно, давай играть', 'бдыщ', 'мур-мур',
+    'я кот. нет, я утка', 'сайт хороший, да?', 'ещё раз и я обижусь', 'ку-ку', 'я работаю тут', 'не трожь, я при исполнении', 'хи-хи'];
+  const lastSay = new WeakMap();
   const TYPES = ['cat', 'duck', 'ghost', 'slime', 'dog', 'neko', 'witch', 'samurai'];
 
   const CSS = `
@@ -37,6 +42,19 @@
   position: absolute; top: -2px; left: 50%; font-size: 15px; line-height: 1;
   color: #ff6f91; pointer-events: none; text-shadow: 0 1px 2px rgba(0,0,0,.35);
   animation: lt-heart .7s ease-out forwards;
+}
+.lt-say {
+  position: absolute; bottom: 100%; left: 50%; margin-bottom: 4px; transform: translateX(-50%);
+  padding: 2px 7px; border-radius: 8px; background: rgba(255,255,255,.94); color: #2a2326;
+  font: 600 11px/1.3 Tahoma, Arial, sans-serif; white-space: nowrap; pointer-events: none;
+  box-shadow: 0 2px 6px rgba(0,0,0,.3); animation: lt-say 2.2s ease-out forwards; z-index: 3;
+}
+.lt-say:after { content: ""; position: absolute; top: 100%; left: 50%; margin-left: -4px; border: 4px solid transparent; border-top-color: rgba(255,255,255,.94); }
+@keyframes lt-say {
+  0% { opacity: 0; transform: translate(-50%, 6px) scale(.8); }
+  12% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  80% { opacity: 1; transform: translate(-50%, -3px) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -8px) scale(1); }
 }
 .lt-pet.na .lt-bob { animation: none !important; }
 .lt-bob { transform-origin: 50% 100%; }
@@ -199,6 +217,15 @@
       heart.textContent = '♥';
       el.appendChild(heart);
       setTimeout(() => heart.remove(), 750);
+      const old = el.querySelector('.lt-say'); if (old) old.remove();
+      let i = Math.floor(Math.random() * PHRASES.length);
+      if (i === lastSay.get(el)) i = (i + 1) % PHRASES.length;
+      lastSay.set(el, i);
+      const say = document.createElement('span');
+      say.className = 'lt-say';
+      say.textContent = PHRASES[i];
+      el.appendChild(say);
+      setTimeout(() => say.remove(), 2300);
     });
     el.addEventListener('pointerdown', (e) => e.stopPropagation());
     return p;
@@ -270,8 +297,10 @@
     }
   }
 
+  let dragPause = false;
+  window.addEventListener('lostik-drag', (e) => { dragPause = !!e.detail; if (!dragPause && cfg && cfg.petsEnabled && pets.length && !raf) { lastTs = 0; raf = requestAnimationFrame(tick); } });
   function tick(ts) {
-    if (!cfg || !cfg.petsEnabled || !pets.length) { raf = 0; return; }
+    if (!cfg || !cfg.petsEnabled || !pets.length || dragPause) { raf = 0; return; }
     const dt = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : 0.016;
     lastTs = ts;
     clock += dt;
@@ -342,7 +371,7 @@
         ? state.customPets.filter((c) => c && c.src && c.id).slice(0, 12) : []
     } : null;
 
-    if (!next || !next.petsEnabled) { destroy(); return; }
+    if (!next || !next.petsEnabled || state.animations === false) { destroy(); return; }
     next.customAnim = {};
     next.customPets.forEach((c) => { next.customAnim[c.id] = c.anim || ''; });
 
