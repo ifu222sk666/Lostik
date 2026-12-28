@@ -1,12 +1,12 @@
 {
   "manifest_version": 3,
   "name": "Lostik — Темы и кастомизация",
-  "version": "2.9.0",
+  "version": "3.3.0",
   "description": "Смена тем, цветовая палитра, цвет текста и акцентов для lostik.net с минималистичной панелью, своими питомцами, настройками панели, снегом на сайте, конфигами и мини-игрой «Ферма».",
   "permissions": ["storage", "unlimitedStorage"],
   "action": {
     "default_title": "Lostik — Темы",
-    "default_popup": "popup.html",
+    "default_popup": "src/popup/popup.html",
     "default_icon": {
       "16": "icons/icon16.png",
       "32": "icons/icon32.png",
@@ -28,10 +28,31 @@
         "http://lostik.net/*",
         "http://*.lostik.net/*"
       ],
-      "css": ["content.css"],
-      "js": ["palette.js", "guard.js", "farm.js", "panel-ui.js", "pets.js", "snow.js", "content.js"],
+      "css": ["src/content/content.css"],
+      "js": [
+        "src/shared/palette.js",
+        "src/shared/guard.js",
+        "src/shared/player.js",
+        "src/shared/farm.js",
+        "src/shared/casino.js",
+        "src/shared/arcade.js",
+        "src/shared/panel-ui.js",
+        "src/content/pets.js",
+        "src/content/snow.js",
+        "src/content/lens.js",
+        "src/content/content.js"
+      ],
       "run_at": "document_start",
       "all_frames": false
     }
-  ]
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "lostik-themes@lostik.net",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  }
 }

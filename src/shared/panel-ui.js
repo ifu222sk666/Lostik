@@ -10,7 +10,7 @@
 .lt-wrap, .lt-wrap * { box-sizing: border-box; }
 .lt-wrap {
   --p-bg: #141312; --p-surface: #1b1a19; --p-surface-2: #252322; --p-line: #2e2b29;
-  --p-ink: #dbd6d0; --p-muted: #8f8882; --p-accent: #c0a6a0; --p-accent-ink: #171414;
+  --p-ink: #efebe6; --p-muted: #b3aca5; --p-accent: #d2b6b0; --p-accent-ink: #171414;
   --p-snow: 236, 232, 240;
   position: relative; overflow: hidden; width: 100%; padding: 0; user-select: none;
   font: 12px/1.45 "Segoe UI", Tahoma, Arial, sans-serif; color: var(--p-ink);
@@ -18,9 +18,12 @@
 }
 .lt-wrap[data-ui="light"] {
   --p-bg: #faf8f6; --p-surface: #f2eeea; --p-surface-2: #e9e3dd; --p-line: #e2dbd4;
-  --p-ink: #2e2926; --p-muted: #7a716a; --p-accent: #8c5568; --p-accent-ink: #fffafb;
+  --p-ink: #1d1917; --p-muted: #5f5750; --p-accent: #7a4458; --p-accent-ink: #fffafb;
   --p-snow: 150, 160, 190;
 }
+.lt-wrap[data-anim="off"] *, .lt-wrap[data-anim="off"] *::before, .lt-wrap[data-anim="off"] *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+.lt-wrap[data-anim="off"] .lt-snow { display: none !important; }
+.lt-hint { font-size: 10.5px; line-height: 1.45; color: var(--p-muted); }
 .lt-snow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
 .lt-head, .lt-body, .lt-foot { position: relative; z-index: 1; }
 .lt-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 18px 20px 6px; }
@@ -261,6 +264,9 @@
 .lt-btn.primary { background: var(--p-accent); color: var(--p-accent-ink); border-color: var(--p-accent); }
 .lt-cfg-list { display: grid; gap: 6px; max-height: 250px; overflow-y: auto; padding-right: 2px; scrollbar-width: thin; scrollbar-color: var(--p-line) transparent; overscroll-behavior: contain; }
 .lt-cfg { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid var(--p-line); border-radius: 12px; background: color-mix(in srgb, var(--p-surface) 55%, transparent); animation: lt-rise .35s ease both; }
+.lt-std-list { max-height: 300px; }
+.lt-cfg-dots { display: inline-flex; gap: 3px; margin-right: 6px; vertical-align: middle; }
+.lt-cfg-dots i { width: 9px; height: 9px; border-radius: 50%; border: 1px solid rgba(128,128,128,.4); display: block; }
 .lt-cfg-main { min-width: 0; display: grid; gap: 1px; }
 .lt-cfg-main b { font-size: 12px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .lt-cfg-main span { font-size: 10px; color: var(--p-muted); }
@@ -268,6 +274,62 @@
 .lt-cfg-acts .lt-btn { padding: 4px 10px; font-size: 11px; }
 .lt-cfg-empty { padding: 14px 10px; text-align: center; color: var(--p-muted); font-size: 11px; border: 1px dashed var(--p-line); border-radius: 12px; }
 .lt-wrap[data-size="s"] .lt-cfg { grid-template-columns: 1fr; }
+
+/* ===== v3: плоское оформление, без «стеклянных» эффектов ===== */
+.lt-wrap { background: var(--p-bg); font: 13px/1.45 system-ui, "Segoe UI", Roboto, Arial, sans-serif; }
+.lt-nav { background: var(--p-surface); padding: 14px 8px 12px; gap: 2px; }
+.lt-brand { font-size: 14px; font-weight: 700; letter-spacing: 0; text-transform: none; padding-bottom: 12px; }
+.lt-logo { border-radius: 4px; box-shadow: none; }
+.lt-title { font-size: 17px; font-weight: 700; letter-spacing: 0; animation: none; }
+.lt-label { font-size: 12px; font-weight: 700; text-transform: none; letter-spacing: 0; color: var(--p-ink); }
+.lt-section, .lt-tab.active > *, .lt-adv-inner, .lt-pets-opts { animation: none !important; }
+.lt-tab { gap: 18px; }
+.lt-section { padding-top: 0; }
+.lt-tabs button { border-radius: 4px; padding: 7px 10px; font-size: 13px; }
+.lt-tabs button[aria-selected="true"] { background: var(--p-surface-2); color: var(--p-ink); }
+.lt-tabs button[aria-selected="true"]:before { left: 0; top: 5px; bottom: 5px; width: 3px; border-radius: 0 2px 2px 0; }
+.lt-gamebtn { border-radius: 4px; background: var(--p-surface-2); color: var(--p-ink); border: 1px solid var(--p-line); box-shadow: none; letter-spacing: 0; font-size: 13px; }
+.lt-gamebtn:hover, .lt-gamebtn[aria-pressed="true"] { background: var(--p-accent); color: var(--p-accent-ink); border-color: var(--p-accent); transform: none; box-shadow: none; }
+.lt-btn, .lt-input, .lt-textarea, .lt-cfg, .lt-preset, .lt-about-row, .lt-drop, .lt-thumb, .lt-bg-preview, .lt-cfg-empty, .lt-about-card { border-radius: 4px; }
+.lt-btn { background: var(--p-surface-2); }
+.lt-btn:hover { background: var(--p-surface-2); border-color: var(--p-accent); }
+.lt-preset:hover, .lt-about-row:hover, .lt-drop.over { transform: none; }
+.lt-seg { gap: 0; padding: 0; border-radius: 4px; background: var(--p-surface); overflow: hidden; }
+.lt-seg button { border-radius: 0; border-right: 1px solid var(--p-line); padding: 6px 4px; }
+.lt-seg button:last-child { border-right: 0; }
+.lt-seg button[aria-pressed="true"] { background: var(--p-surface-2); box-shadow: inset 0 -2px 0 var(--p-accent); }
+.lt-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.lt-chip-sep { width: 100%; margin-top: 4px; font-size: 11px; color: var(--p-muted); }
+.lt-chips button { border: 1px solid var(--p-line); background: var(--p-surface); color: var(--p-muted); font: inherit; font-size: 12px; padding: 5px 10px; border-radius: 4px; cursor: pointer; }
+.lt-chips button:hover { color: var(--p-ink); border-color: var(--p-muted); }
+.lt-chips button[aria-pressed="true"] { color: var(--p-ink); border-color: var(--p-accent); background: var(--p-surface-2); box-shadow: inset 0 -2px 0 var(--p-accent); }
+.lt-switch-track { width: 34px; height: 18px; border-radius: 3px; transition: background .12s; }
+.lt-switch-track:after { border-radius: 2px; top: 2px; left: 2px; width: 12px; height: 12px; transition: transform .12s; }
+.lt-switch input:checked + .lt-switch-track:after { transform: translateX(16px); }
+.lt-slider input[type="range"]::-webkit-slider-runnable-track { height: 4px; border-radius: 0; }
+.lt-slider input[type="range"]::-webkit-slider-thumb { width: 8px; height: 16px; border-radius: 2px; margin-top: -6px; }
+.lt-slider input[type="range"]:hover::-webkit-slider-thumb { box-shadow: none; }
+.lt-slider input[type="range"]::-moz-range-track { height: 4px; }
+.lt-slider input[type="range"]::-moz-range-thumb { width: 8px; height: 16px; border-radius: 2px; }
+.lt-about-logo-img { border-radius: 6px; box-shadow: none; }
+.lt-about-row b { font-weight: 600; }
+.lt-welcome { position: absolute; inset: 0; z-index: 80; background: var(--p-bg); display: grid; place-items: center; overflow: auto; padding: 18px; }
+.lt-welcome-box { width: min(560px, 100%); display: grid; gap: 14px; }
+.lt-welcome-box h2 { margin: 0; font-size: 22px; }
+.lt-welcome-box p { margin: 0; color: var(--p-muted); font-size: 13px; line-height: 1.5; }
+.lt-welcome-themes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.lt-wtheme { display: grid; gap: 6px; justify-items: start; padding: 9px 10px; border: 1px solid var(--p-line); border-radius: 4px; background: var(--p-surface); color: var(--p-ink); font: inherit; cursor: pointer; text-align: left; }
+.lt-wtheme:hover { border-color: var(--p-muted); }
+.lt-wtheme[aria-pressed="true"] { border-color: var(--p-accent); box-shadow: inset 0 -2px 0 var(--p-accent); }
+.lt-wtheme b { font-weight: 600; font-size: 12.5px; }
+.lt-welcome-opts { display: grid; gap: 6px; }
+.lt-welcome-act { display: flex; justify-content: flex-end; gap: 8px; }
+.lt-wrap[data-size="s"] .lt-welcome-themes { grid-template-columns: repeat(2, 1fr); }
+.lt-gamelist { display: grid; gap: 8px; }
+.lt-gamecard { display: grid; gap: 3px; text-align: left; padding: 11px 13px; border: 1px solid var(--p-line); border-radius: 4px; background: var(--p-surface); color: var(--p-ink); font: inherit; cursor: pointer; }
+.lt-gamecard:hover { border-color: var(--p-accent); background: var(--p-surface-2); }
+.lt-gamecard b { font-size: 14px; }
+.lt-gamecard span { color: var(--p-muted); font-size: 12px; }
 `;
 
   const MAIN_COLORS = [
@@ -300,7 +362,7 @@
   ];
   const SNOW_SLIDERS = [
     { key: 'snowDensity', label: 'Количество', min: 1, max: 100, suffix: '%' },
-    { key: 'snowSpeed', label: 'Скорость падения', min: 1, max: 10, suffix: '' },
+    { key: 'snowSpeed', label: 'Скорость', min: 1, max: 10, suffix: '' },
     { key: 'snowSize', label: 'Размер', min: 1, max: 10, suffix: '' },
     { key: 'snowOpacity', label: 'Прозрачность', min: 20, max: 100, suffix: '%' },
     { key: 'snowWind', label: 'Ветер (← →)', min: -10, max: 10, suffix: '' }
@@ -343,12 +405,12 @@
             <button type="button" role="tab" data-tab="theme" title="Тема"><i><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 2.4a5.6 5.6 0 0 1 0 11.2z" fill="currentColor"/></svg></i><span>Тема</span></button>
             <button type="button" role="tab" data-tab="pets" title="Питомцы"><i><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><circle cx="3.3" cy="7.2" r="1.45"/><circle cx="6.2" cy="3.9" r="1.55"/><circle cx="9.8" cy="3.9" r="1.55"/><circle cx="12.7" cy="7.2" r="1.45"/><path d="M8 7.6c-2.3 0-4.2 1.9-4.2 3.5 0 1.4 1.2 2 2.5 1.7.6-.1 1.1-.3 1.7-.3s1.1.2 1.7.3c1.3.3 2.5-.3 2.5-1.7 0-1.6-1.9-3.5-4.2-3.5z"/></svg></i><span>Питомцы</span></button>
             <button type="button" role="tab" data-tab="custom" title="Свои питомцы"><i><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="5.6" cy="6" r="1.1" fill="currentColor"/><path d="M2.6 12l3.4-3.4 2.4 2.2 2-2 3 3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></i><span>Свои питомцы</span></button>
-            <button type="button" role="tab" data-tab="snow" title="Снег"><i>❅</i><span>Снег</span></button>
+            <button type="button" role="tab" data-tab="snow" title="Визуал"><i><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 1l1.6 4.4L14 7l-4.4 1.6L8 13l-1.6-4.4L2 7l4.4-1.6z"/></svg></i><span>Визуал</span></button>
             <button type="button" role="tab" data-tab="panel" title="Панель"><i>◧</i><span>Панель</span></button>
             <button type="button" role="tab" data-tab="config" title="Конфиги"><i>⇅</i><span>Конфиги</span></button>
             <button type="button" role="tab" data-tab="about" title="О нас"><i>✦</i><span>О нас</span></button>
             </div>
-            <button type="button" class="lt-gamebtn" data-role="game-btn" title="Мини-игра: ферма"><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 5.2h7.6c1.5 0 2.4 1.3 2.7 3l.4 2.5c.2 1.4-1 2.2-2 1.5l-1.8-1.4H4.9L3.1 12.2c-1 .7-2.2-.1-2-1.5l.4-2.5c.3-1.7 1.2-3 2.7-3z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M5 7v2.4M3.8 8.2h2.4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="10.6" cy="7.6" r=".8" fill="currentColor"/><circle cx="12" cy="9" r=".8" fill="currentColor"/></svg></i><span>Игра</span></button>
+            <button type="button" class="lt-gamebtn" data-role="game-btn" title="Игры"><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 5.2h7.6c1.5 0 2.4 1.3 2.7 3l.4 2.5c.2 1.4-1 2.2-2 1.5l-1.8-1.4H4.9L3.1 12.2c-1 .7-2.2-.1-2-1.5l.4-2.5c.3-1.7 1.2-3 2.7-3z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M5 7v2.4M3.8 8.2h2.4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="10.6" cy="7.6" r=".8" fill="currentColor"/><circle cx="12" cy="9" r=".8" fill="currentColor"/></svg></i><span>Игры</span></button>
           </nav>
           <div class="lt-main">
           <div class="lt-head">
@@ -536,6 +598,16 @@
                 </div>
                 <div class="lt-section">
                   <div class="lt-row-head">
+                    <span class="lt-label">Анимации</span>
+                    <label class="lt-switch" title="Выключите на слабом ПК">
+                      <input type="checkbox" data-role="anim-on" checked />
+                      <span class="lt-switch-track"></span>
+                    </label>
+                  </div>
+                  <div class="lt-hint">Выключение отключает снег, питомцев, параллакс и анимации интерфейса — меньше нагрузка на слабом ПК.</div>
+                </div>
+                <div class="lt-section">
+                  <div class="lt-row-head">
                     <span class="lt-label">Параллакс</span>
                     <label class="lt-switch" title="Слои панели двигаются за курсором">
                       <input type="checkbox" data-role="panel-parallax" checked />
@@ -567,13 +639,15 @@
           <div class="lt-tab" data-tabpane="snow">
             <div class="lt-section">
               <div class="lt-row-head">
-                <span class="lt-label">Снег на сайте</span>
-                <label class="lt-switch" title="Снегопад поверх страницы">
+                <span class="lt-label">Эффект на сайте</span>
+                <label class="lt-switch" title="Частицы поверх страницы">
                   <input type="checkbox" data-role="site-snow" checked />
                   <span class="lt-switch-track"></span>
                 </label>
               </div>
-              <div class="lt-note">Снег падает поверх страницы, не перехватывает клики и не нагружает сайт, когда вкладка неактивна.</div>
+              <div class="lt-note">Частицы рисуются поверх страницы, клики не перехватывают и не работают в неактивной вкладке.</div>
+              <div class="lt-chips" data-role="fx-types"><span class="lt-chip-sep">Погода</span><button type="button" data-fx="snow">Снег</button><button type="button" data-fx="rain">Дождь</button><button type="button" data-fx="storm">Гроза</button><button type="button" data-fx="fog">Туман</button><span class="lt-chip-sep">Природа</span><button type="button" data-fx="sakura">Сакура</button><button type="button" data-fx="leaves">Листопад</button><button type="button" data-fx="fireflies">Светлячки</button><button type="button" data-fx="bubbles">Пузыри</button><button type="button" data-fx="waves">Волны</button><span class="lt-chip-sep">Небо</span><button type="button" data-fx="stars">Звёзды</button><button type="button" data-fx="meteors">Метеоры</button><button type="button" data-fx="aurora">Северное сияние</button><button type="button" data-fx="sunbeams">Лучи солнца</button><span class="lt-chip-sep">Праздник</span><button type="button" data-fx="confetti">Конфетти</button><button type="button" data-fx="fireworks">Салют</button><button type="button" data-fx="lanterns">Фонарики</button><button type="button" data-fx="hearts">Сердечки</button><button type="button" data-fx="embers">Искры</button><span class="lt-chip-sep">Атмосфера</span><button type="button" data-fx="bokeh">Боке</button><button type="button" data-fx="dust">Пылинки</button><button type="button" data-fx="notes">Ноты</button><button type="button" data-fx="matrix">Матрица</button></div>
+              <div class="lt-note" data-role="fx-anim-note" hidden>Анимации выключены (вкладка «Панель»), поэтому частицы и шлейф не показываются.</div>
             </div>
             <div class="lt-cols" data-role="snow-opts">
               <div class="lt-col">
@@ -581,29 +655,40 @@
                   <div class="lt-label">Параметры</div>
                   <div class="lt-pets-sliders" data-role="snow-sliders"></div>
                 </div>
-              </div>
-              <div class="lt-col">
                 <div class="lt-section">
                   <div class="lt-label">Быстрые режимы</div>
                   <div class="lt-seg lt-seg-3" data-role="snow-presets">
                     <button type="button" data-snowpreset="calm">Тихий</button>
                     <button type="button" data-snowpreset="light">Лёгкий</button>
-                    <button type="button" data-snowpreset="storm">Метель</button>
+                    <button type="button" data-snowpreset="storm">Сильный</button>
                   </div>
                 </div>
                 <div class="lt-section">
-                  <div class="lt-label">Вид снежинок</div>
-                  <div class="lt-seg lt-seg-3" data-role="snow-shapes">
-                    <button type="button" data-snowshape="dot">Точки</button>
-                    <button type="button" data-snowshape="flake">Снежинки</button>
-                    <button type="button" data-snowshape="mix">Микс</button>
-                  </div>
-                </div>
-                <div class="lt-section">
-                  <div class="lt-label">Цвет снега</div>
+                  <div class="lt-label">Цвет частиц</div>
                   <div class="lt-pcolors" data-role="snow-color"></div>
                 </div>
               </div>
+              <div class="lt-col">
+                <div class="lt-section">
+                  <div class="lt-label">Модель снежинок</div>
+                  <div class="lt-note">Работает для режима «Снег». У дождя, пузырей и остальных своя форма.</div>
+                  <div class="lt-chips" data-role="snow-shapes"><button type="button" data-snowshape="dot">Точки</button><button type="button" data-snowshape="flake">Снежинки</button><button type="button" data-snowshape="crystal">Кристаллы</button><button type="button" data-snowshape="star">Звёзды</button><button type="button" data-snowshape="heart">Сердечки</button><button type="button" data-snowshape="petal">Лепестки</button><button type="button" data-snowshape="leaf">Листья</button><button type="button" data-snowshape="ring">Кольца</button><button type="button" data-snowshape="diamond">Ромбы</button><button type="button" data-snowshape="spark">Блёстки</button><button type="button" data-snowshape="mix">Точки + снежинки</button><button type="button" data-snowshape="soft">Мягкие</button><button type="button" data-snowshape="cross">Крестики</button><button type="button" data-snowshape="triangle">Треугольники</button><button type="button" data-snowshape="hex">Шестиугольники</button><button type="button" data-snowshape="moon">Месяцы</button><button type="button" data-snowshape="mixall">Всё подряд</button></div>
+                </div>
+              </div>
+            </div>
+            <div class="lt-section">
+              <div class="lt-label">Дополнительно</div>
+              <label class="lt-check"><input type="checkbox" data-role="fx-trail" /> шлейф за курсором</label>
+              <label class="lt-check"><input type="checkbox" data-role="fx-glow" /> свечение вокруг курсора</label>
+              <label class="lt-check"><input type="checkbox" data-role="fx-ripple" /> круги от кликов</label>
+              <div class="lt-label" style="margin-top:6px">Цветовая вуаль на сайте</div>
+              <div class="lt-chips" data-role="fx-tints"><button type="button" data-tint="">Нет</button><button type="button" data-tint="warm">Тёплая</button><button type="button" data-tint="cool">Холодная</button><button type="button" data-tint="rose">Розовая</button><button type="button" data-tint="green">Зелёная</button><button type="button" data-tint="violet">Фиолетовая</button><button type="button" data-tint="sepia">Сепия</button><button type="button" data-tint="gold">Золото</button><button type="button" data-tint="ice">Лёд</button><button type="button" data-tint="night">Ночь</button><button type="button" data-tint="sunset">Закат</button></div>
+              <div class="lt-label" style="margin-top:6px">Цвета частиц</div>
+              <div class="lt-chips" data-role="fx-pals"><button type="button" data-pal="">Авто</button><button type="button" data-pal="rainbow">Радуга</button><button type="button" data-pal="pastel">Пастель</button><button type="button" data-pal="warm">Тёплые</button><button type="button" data-pal="cool">Холодные</button><button type="button" data-pal="mono">Моно</button></div>
+              <div class="lt-label" style="margin-top:6px">Цветокоррекция сайта</div>
+              <div class="lt-pets-sliders" data-role="fx-grade"></div>
+              <button type="button" class="lt-btn" data-role="fx-grade-reset" style="justify-self:start">Сбросить цветокоррекцию</button>
+              <div class="lt-pets-sliders" data-role="fx-sliders"></div>
             </div>
           </div>
 
@@ -618,6 +703,10 @@
                   </div>
                   <label class="lt-check"><input type="checkbox" data-role="cfg-save-images" /> вместе с картинками (фон, питомцы, фото панели)</label>
                   <div class="lt-cfg-list" data-role="cfg-list"></div>
+                </div>
+                <div class="lt-section">
+                  <div class="lt-label">Стандартные темы</div>
+                  <div class="lt-cfg-list lt-std-list" data-role="std-list"></div>
                 </div>
               </div>
               <div class="lt-col">
@@ -658,6 +747,7 @@
               <div class="lt-about-list">
                 <a class="lt-about-row" href="https://lostik.net" target="_blank" rel="noopener noreferrer"><span class="lt-label">Сайт</span><b>lostik.net</b><i>↗</i></a>
                 <a class="lt-about-row" href="https://lostik.net/u/opia" target="_blank" rel="noopener noreferrer"><span class="lt-label">Владелец сайта</span><b>@opia</b><i>↗</i></a>
+                <a class="lt-about-row" href="https://lostik.net/u/ifu222sk666" target="_blank" rel="noopener noreferrer"><span class="lt-label">Автор расширения</span><b>@ifu222sk666</b><i>↗</i></a>
                 <a class="lt-about-row" href="https://t.me/lostikru" target="_blank" rel="noopener noreferrer"><span class="lt-label">Telegram</span><b>@lostikru</b><i>↗</i></a>
               </div>
               <div class="lt-about-links">
@@ -667,9 +757,33 @@
             </div>
           </div>
 
+          <div class="lt-tab" data-tabpane="games">
+            <div class="lt-section">
+              <div class="lt-label">Игры</div>
+              <div class="lt-gamelist">
+                <button type="button" class="lt-gamecard" data-opengame="game"><b>Ферма Хару</b><span>Грядки, животные, магазин нарядов, зима и лето.</span></button>
+                <button type="button" class="lt-gamecard" data-opengame="casino"><b>Казино</b><span>Слоты, рулетка, монетка, кости и блэкджек. Только вымышленные рубли.</span></button>
+                <button type="button" class="lt-gamecard" data-opengame="mines"><b>Сапёр</b><span>Три уровня сложности, рекорды по времени.</span></button>
+                <button type="button" class="lt-gamecard" data-opengame="g2048"><b>2048</b><span>Сдвигайте плитки и складывайте одинаковые числа.</span></button>
+                <button type="button" class="lt-gamecard" data-opengame="snake"><b>Змейка</b><span>Классика: со стенами и без.</span></button>
+                <button type="button" class="lt-gamecard" data-opengame="memory"><b>Память</b><span>Найдите все пары карточек за минимум ходов.</span></button>
+              </div>
+            </div>
+            <div class="lt-section">
+              <div class="lt-label">Профиль игрока</div>
+              <div data-role="player-box"></div>
+            </div>
+          </div>
           <div class="lt-tab" data-tabpane="game">
             <div data-role="game"></div>
           </div>
+          <div class="lt-tab" data-tabpane="casino">
+            <div data-role="casino"></div>
+          </div>
+          <div class="lt-tab" data-tabpane="mines"><div data-role="g-mines"></div></div>
+          <div class="lt-tab" data-tabpane="g2048"><div data-role="g-g2048"></div></div>
+          <div class="lt-tab" data-tabpane="snake"><div data-role="g-snake"></div></div>
+          <div class="lt-tab" data-tabpane="memory"><div data-role="g-memory"></div></div>
         </div>
         <div class="lt-foot">
           <button type="button" class="lt-link" data-role="reset">Сбросить тему</button>
@@ -714,8 +828,10 @@
       if (markCustom && next.preset !== 'site') next.preset = 'custom';
       if (next.preset === 'site' && markCustom) next.preset = 'custom';
       state = next;
-      emit(next);
+      emit(next, { live: Date.now() < liveUntil });
     }
+    let liveUntil = 0;
+    wrap.addEventListener('input', (e) => { const t = e.target; if (t && (t.type === 'range' || t.type === 'color')) liveUntil = Date.now() + 60; }, true);
 
     // пресеты
     T.PRESETS.forEach((p) => {
@@ -932,30 +1048,46 @@
     let activeTab = 'theme';
     var farmCtl = null;
     var lastTab = 'theme';
-    const TITLES = { theme: 'Тема', pets: 'Питомцы', custom: 'Свои питомцы', panel: 'Панель', snow: 'Снег', config: 'Конфиги', about: 'О нас', game: 'Ферма Хару' };
+    const TITLES = { theme: 'Тема', pets: 'Питомцы', custom: 'Свои питомцы', panel: 'Панель', snow: 'Визуал', config: 'Конфиги', about: 'О нас', games: 'Игры', game: 'Ферма Хару', casino: 'Казино', mines: 'Сапёр', g2048: '2048', snake: 'Змейка', memory: 'Память' };
+    const GAME_TABS = ['game', 'games', 'casino', 'mines', 'g2048', 'snake', 'memory'];
     const titleEl = q('[data-role="title"]');
     const gameBtn = q('[data-role="game-btn"]');
     function showTab(id) {
       activeTab = id;
-      if (id !== 'game') lastTab = id;
+      if (!GAME_TABS.includes(id)) lastTab = id;
       tabsEl.querySelectorAll('button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === id)));
-      gameBtn.setAttribute('aria-pressed', String(id === 'game'));
+      gameBtn.setAttribute('aria-pressed', String(GAME_TABS.includes(id)));
       titleEl.textContent = TITLES[id] || '';
-      root.classList.toggle('lt-game', id === 'game');
+      root.classList.toggle('lt-game', GAME_TABS.includes(id) && id !== 'games');
       wrap.querySelectorAll('.lt-tab').forEach((pane) => pane.classList.toggle('active', pane.dataset.tabpane === id));
       const body = wrap.querySelector('.lt-body'); if (body) body.scrollTop = 0;
       onTabChange(id);
     }
+    var casinoCtl = null, playerUi = null, arcadeCtl = {};
     function onTabChange(id) {
+      if (id === 'games' && !playerUi && globalThis.LostikPlayer) playerUi = globalThis.LostikPlayer.mountUi(q('[data-role="player-box"]'));
+      if (id === 'games' && playerUi) playerUi.refresh();
       if (id === 'game') {
         if (!farmCtl && globalThis.LostikFarm) {
-          farmCtl = globalThis.LostikFarm.mount(q('[data-role="game"]'), { onBack: () => showTab(lastTab || 'theme') });
+          farmCtl = globalThis.LostikFarm.mount(q('[data-role="game"]'), { onBack: () => showTab('games') });
         }
         if (farmCtl) farmCtl.start();
       } else if (farmCtl) {
         farmCtl.stop();
       }
+      if (['mines', 'g2048', 'snake', 'memory'].includes(id)) {
+        if (!arcadeCtl[id] && globalThis.LostikArcade) arcadeCtl[id] = globalThis.LostikArcade.mount(id, q('[data-role="g-' + id + '"]'), { onBack: () => showTab('games') });
+        if (arcadeCtl[id]) arcadeCtl[id].start();
+      }
+      Object.keys(arcadeCtl).forEach((k) => { if (k !== id && arcadeCtl[k]) arcadeCtl[k].stop(); });
+      if (id === 'casino') {
+        if (!casinoCtl && globalThis.LostikCasino) casinoCtl = globalThis.LostikCasino.mount(q('[data-role="casino"]'), { onBack: () => showTab('games') });
+        if (casinoCtl) casinoCtl.start();
+      } else if (casinoCtl) {
+        casinoCtl.stop();
+      }
     }
+    wrap.addEventListener('click', (e) => { const b = e.target.closest('button[data-opengame]'); if (b) showTab(b.dataset.opengame); });
     tabsEl.addEventListener('click', (e) => {
       const b = e.target.closest('button[data-tab]');
       if (b) showTab(b.dataset.tab);
@@ -1138,7 +1270,7 @@
       row.querySelector('[data-role="clear"]').addEventListener('click', () => change({ [f.key]: '' }, false));
       pColors.appendChild(row);
     });
-    q('[data-role="panel-colors-reset"]').addEventListener('click', () => change({ panelBg: '', panelAccent: '', panelInk: '', panelContrast: 50 }, false));
+    q('[data-role="panel-colors-reset"]').addEventListener('click', () => change({ panelBg: '', panelAccent: '', panelInk: '', panelContrast: 75 }, false));
     const ctrBox = q('[data-role="contrast-box"]');
     const ctrRow = el('<label class="lt-slider" data-key="panelContrast"><span>Контраст</span><output></output><input type="range" min="0" max="100" step="1" /></label>');
     ctrRow.querySelector('input').addEventListener('input', (e) => { ctrRow.querySelector('output').textContent = ctrLabel(Number(e.target.value)); change({ panelContrast: Number(e.target.value) }, false); });
@@ -1187,7 +1319,7 @@
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText('@lostikru').then(done, done);
       else done();
     });
-    gameBtn.addEventListener('click', () => showTab(activeTab === 'game' ? (lastTab || 'theme') : 'game'));
+    gameBtn.addEventListener('click', () => showTab(GAME_TABS.includes(activeTab) ? (lastTab || 'theme') : 'games'));
 
     function syncExtra() {
       CUSTOM_SLIDERS.forEach((f) => {
@@ -1269,7 +1401,7 @@
       pPreview.classList.toggle('has-image', hasPI);
       pControls.hidden = !hasPI;
       pClear.style.display = hasPI ? '' : 'none';
-      if (typeof runSnow === 'function') runSnow(wantActive && state.panelSnow);
+      if (typeof runSnow === 'function') runSnow(wantActive && state.panelSnow && state.animations !== false);
     }
 
     // ---- снег на сайте ----
@@ -1277,6 +1409,43 @@
     const snowSlidersEl = q('[data-role="snow-sliders"]');
     const snowOptsEl = q('[data-role="snow-opts"]');
     const snowColorBox = q('[data-role="snow-color"]');
+    const FX_SLIDERS = [
+      { key: 'fxVignette', label: 'Виньетка (затемнение по краям)', min: 0, max: 100, suffix: '%' },
+      { key: 'fxGrain', label: 'Зерно плёнки', min: 0, max: 100, suffix: '%' },
+      { key: 'fxTintPower', label: 'Сила вуали', min: 0, max: 100, suffix: '%' }
+    ];
+    const GRADE = [
+      { key: 'fxSat', label: 'Насыщенность', min: 0, max: 200, suffix: '%' },
+      { key: 'fxContrast', label: 'Контраст сайта', min: 50, max: 150, suffix: '%' },
+      { key: 'fxBright', label: 'Яркость сайта', min: 50, max: 150, suffix: '%' },
+      { key: 'fxHue', label: 'Сдвиг оттенка', min: 0, max: 360, suffix: '°' }
+    ];
+    const gradeEl2 = q('[data-role="fx-grade"]');
+    GRADE.forEach((f) => {
+      const row = el('<label class="lt-slider" data-key="' + f.key + '"><span>' + f.label + '</span><output></output><input type="range" min="' + f.min + '" max="' + f.max + '" step="1" /></label>');
+      const range = row.querySelector('input'), out = row.querySelector('output');
+      range.addEventListener('input', () => { out.textContent = range.value + f.suffix; change({ [f.key]: Number(range.value) }, false); });
+      gradeEl2.appendChild(row);
+    });
+    q('[data-role="fx-grade-reset"]').addEventListener('click', () => change({ fxSat: 100, fxContrast: 100, fxBright: 100, fxHue: 0 }, false));
+    q('[data-role="fx-pals"]').addEventListener('click', (e) => { const b = e.target.closest('button[data-pal]'); if (b) change({ fxPalette: b.dataset.pal }, false); });
+    const fxSlidersEl = q('[data-role="fx-sliders"]');
+    FX_SLIDERS.forEach((f) => {
+      const row = el('<label class="lt-slider" data-key="' + f.key + '"><span>' + f.label + '</span><output></output><input type="range" min="' + f.min + '" max="' + f.max + '" step="1" /></label>');
+      const range = row.querySelector('input'), out = row.querySelector('output');
+      range.addEventListener('input', () => { out.textContent = range.value + f.suffix; change({ [f.key]: Number(range.value) }, false); });
+      fxSlidersEl.appendChild(row);
+    });
+    const fxTrailSw = q('[data-role="fx-trail"]');
+    fxTrailSw.addEventListener('change', () => change({ fxTrail: fxTrailSw.checked }, false));
+    const fxGlowSw = q('[data-role="fx-glow"]'), fxRippleSw = q('[data-role="fx-ripple"]');
+    fxGlowSw.addEventListener('change', () => change({ fxGlow: fxGlowSw.checked }, false));
+    fxRippleSw.addEventListener('change', () => change({ fxRipple: fxRippleSw.checked }, false));
+    q('[data-role="fx-tints"]').addEventListener('click', (e) => { const b = e.target.closest('button[data-tint]'); if (b) change({ fxTint: b.dataset.tint }, false); });
+    q('[data-role="fx-types"]').addEventListener('click', (e) => {
+      const b = e.target.closest('button[data-fx]');
+      if (b) change({ fxType: b.dataset.fx, siteSnow: true }, false);
+    });
     SNOW_SLIDERS.forEach((f) => {
       const row = el('<label class="lt-slider" data-key="' + f.key + '"><span>' + f.label + '</span><output></output>' +
         '<input type="range" min="' + f.min + '" max="' + f.max + '" step="1" /></label>');
@@ -1310,6 +1479,13 @@
 
     function syncSnow() {
       siteSnowSw.checked = state.siteSnow;
+      fxTrailSw.checked = state.fxTrail; fxGlowSw.checked = state.fxGlow; fxRippleSw.checked = state.fxRipple;
+      q('[data-role="fx-tints"]').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tint === state.fxTint)));
+      q('[data-role="fx-anim-note"]').hidden = state.animations !== false;
+      q('[data-role="fx-types"]').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.fx === state.fxType)));
+      GRADE.forEach((f) => { const row = gradeEl2.querySelector('[data-key="' + f.key + '"]'); row.querySelector('input').value = state[f.key]; row.querySelector('output').textContent = state[f.key] + f.suffix; });
+      q('[data-role="fx-pals"]').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pal === state.fxPalette)));
+      FX_SLIDERS.forEach((f) => { const row = fxSlidersEl.querySelector('[data-key="' + f.key + '"]'); row.querySelector('input').value = state[f.key]; row.querySelector('output').textContent = state[f.key] + f.suffix; });
       snowOptsEl.style.opacity = state.siteSnow ? '' : '.45';
       snowOptsEl.style.pointerEvents = state.siteSnow ? '' : 'none';
       SNOW_SLIDERS.forEach((f) => {
@@ -1440,7 +1616,22 @@
     const cfgName = q('[data-role="cfg-name"]');
     const cfgSaveImg = q('[data-role="cfg-save-images"]');
     const cfgList = q('[data-role="cfg-list"]');
+
     let savedCfgs = [];
+    const base = () => { const d = Object.assign({}, T.DEFAULTS); ['customPets', 'bgImage', 'panelImage', 'animations'].forEach((k) => delete d[k]); return d; };
+    const mk = (id, name, desc, o) => ({ id: '__std_' + id, name, desc, at: 0, builtin: true, theme: Object.assign(base(), o) });
+    const STD_LIST = [
+      mk('base', 'Стандартный', 'Мягкий чёрный, розовый акцент, снег, 2 питомца', {}),
+      mk('ocean', 'Океан', 'Тёмно-синий, холодный голубой, крупные снежинки, утка', { preset: 'custom', mode: 'dark', bg: '#0e1620', ink: '#e6eef9', accent: '#7fb2ee', softness: 28, accentStrength: 60, panelBg: '#101b29', panelAccent: '#7fb2ee', snowShape: 'flake', snowDensity: 55, snowSize: 6, snowColor: '#cfe4ff', petType: 'duck', petCount: 2 }),
+      mk('forest', 'Лес', 'Тёмно-зелёный, мятный акцент, лёгкий снег, слайм', { preset: 'custom', mode: 'dark', bg: '#121a15', ink: '#e4efe7', accent: '#8fd0a5', softness: 30, accentStrength: 55, panelBg: '#111a14', panelAccent: '#8fd0a5', snowShape: 'dot', snowDensity: 22, snowSpeed: 3, petType: 'slime', petCount: 2 }),
+      mk('sakura', 'Сакура', 'Тёмная слива, нежно-розовый, мягкий снегопад, неко', { preset: 'custom', mode: 'dark', bg: '#1c1419', ink: '#f4e6ee', accent: '#f0a3c8', softness: 30, accentStrength: 65, panelBg: '#1e151b', panelAccent: '#f0a3c8', snowShape: 'mix', snowDensity: 45, snowColor: '#ffd3e6', petType: 'neko', petCount: 2 }),
+      mk('coffee', 'Кофейня', 'Тёплая сепия, янтарный акцент, почти без снега, кот', { preset: 'custom', mode: 'dark', bg: '#1d1814', ink: '#f1e5d3', accent: '#e0b070', softness: 35, accentStrength: 55, panelBg: '#201a15', panelAccent: '#e0b070', snowDensity: 10, snowSpeed: 2, petType: 'cat', petCount: 1 }),
+      mk('amoled', 'Чёрный AMOLED', 'Чистый чёрный, белый текст, максимальный контраст, без снега', { preset: 'custom', mode: 'dark', bg: '#000000', ink: '#ffffff', accent: '#cfcfcf', softness: 0, accentStrength: 40, panelBg: '#000000', panelAccent: '#d9d9d9', panelContrast: 95, siteSnow: false, panelSnow: false, panelParallax: false, petType: 'ghost', petCount: 1 }),
+      mk('paper', 'Бумажный день', 'Светлая бумага, тёмный текст, винный акцент, без снега', { preset: 'paper', mode: 'light', bg: '#faf8f5', ink: '#211d1b', accent: '#8c5568', softness: 20, accentStrength: 50, panelBg: '', panelAccent: '', panelContrast: 80, siteSnow: false, panelSnow: false, petType: 'dog', petCount: 2 }),
+      mk('mist', 'Утренний туман', 'Светло-серо-синий, синий акцент, редкий снег', { preset: 'mist', mode: 'light', bg: '#eff2f6', ink: '#18202c', accent: '#3f64a0', softness: 20, accentStrength: 60, panelContrast: 80, snowDensity: 25, snowColor: '#8fa6c9', petType: 'cat', petCount: 2 }),
+      mk('sage', 'Шалфей', 'Светло-зелёный, спокойный зелёный акцент, мягкий снег', { preset: 'sage', mode: 'light', bg: '#f3f5f0', ink: '#1f2a21', accent: '#3f7a52', softness: 20, accentStrength: 55, panelContrast: 80, snowDensity: 20, snowColor: '#9ab8a2', petType: 'slime', petCount: 2 })
+    ];
+    const allCfgs = () => STD_LIST.concat(savedCfgs);
     const cleanCfgName = (v) => String(v || '').replace(/[<>&"'`\\\/]/g, '').replace(/\s+/g, ' ').trim().slice(0, 32);
     const fmtDate = (t) => { const d = new Date(t); const p = (n) => String(n).padStart(2, '0'); return p(d.getDate()) + '.' + p(d.getMonth() + 1) + '.' + d.getFullYear() + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()); };
     function readSaved(cb) {
@@ -1451,24 +1642,72 @@
       });
     }
     function writeSaved() { if (hasStore) chrome.storage.local.set({ [CFG_KEY]: savedCfgs }); }
+    function cfgRow(it) {
+      const n = Object.keys(it.theme).length;
+      const row = el('<div class="lt-cfg" data-id="' + it.id + '"><div class="lt-cfg-main"><b></b><span></span></div>' +
+        '<div class="lt-cfg-acts"><button type="button" class="lt-btn" data-act="apply">Применить</button>' +
+        '<button type="button" class="lt-btn" data-act="export" title="Скачать как файл">Экспорт</button>' +
+        '<button type="button" class="lt-link" data-act="del" title="Удалить">✕</button></div></div>');
+      const nm = row.querySelector('b');
+      if (it.builtin) {
+        const dots = el('<span class="lt-cfg-dots"><i></i><i></i><i></i></span>');
+        const cols = [it.theme.bg, it.theme.ink, it.theme.accent];
+        dots.querySelectorAll('i').forEach((d, k) => { d.style.background = cols[k]; });
+        nm.appendChild(dots);
+      }
+      nm.appendChild(document.createTextNode(it.name));
+      row.querySelector('.lt-cfg-main > span').textContent = it.builtin ? it.desc : fmtDate(it.at) + ' · ' + n + ' парам.' + (it.images ? ' · с картинками' : '');
+      if (it.builtin) row.querySelector('[data-act="del"]').remove();
+      return row;
+    }
+    const stdList = q('[data-role="std-list"]');
+    function renderStd() { stdList.textContent = ''; STD_LIST.forEach((it) => stdList.appendChild(cfgRow(it))); }
     function renderSaved() {
       cfgList.textContent = '';
-      if (!savedCfgs.length) {
-        cfgList.appendChild(el('<div class="lt-cfg-empty">Пока пусто. Настройте тему, питомцев и панель, введите название и нажмите «Сохранить».</div>'));
-        return;
-      }
-      savedCfgs.forEach((it) => {
-        const n = Object.keys(it.theme).length;
-        const row = el('<div class="lt-cfg" data-id="' + it.id + '"><div class="lt-cfg-main"><b></b><span></span></div>' +
-          '<div class="lt-cfg-acts"><button type="button" class="lt-btn" data-act="apply">Применить</button>' +
-          '<button type="button" class="lt-btn" data-act="export" title="Скачать как файл">Экспорт</button>' +
-          '<button type="button" class="lt-link" data-act="del" title="Удалить">✕</button></div></div>');
-        row.querySelector('b').textContent = it.name;
-        row.querySelector('span').textContent = fmtDate(it.at) + ' · ' + n + ' парам.' + (it.images ? ' · с картинками' : '');
-        cfgList.appendChild(row);
-      });
+      if (!savedCfgs.length) cfgList.appendChild(el('<div class="lt-cfg-empty">Пока пусто. Настройте тему, питомцев и панель, введите название и нажмите «Сохранить».</div>'));
+      savedCfgs.forEach((it) => cfgList.appendChild(cfgRow(it)));
     }
     function loadSaved() { readSaved((l) => { savedCfgs = l; renderSaved(); }); }
+    renderStd(); renderSaved();
+
+    // ---- приветствие и быстрая настройка при первом открытии ----
+    const WEL_KEY = 'lostikWelcomed';
+    function showWelcome() {
+      if (wrap.querySelector('.lt-welcome')) return;
+      const ov = el('<div class="lt-welcome" role="dialog" aria-label="Быстрая настройка"><div class="lt-welcome-box">' +
+        '<h2>Привет! Это lostik</h2>' +
+        '<p>Давайте быстро подберём внешний вид сайта. Выберите тему: она применится сразу, и всё можно будет поменять в панели позже.</p>' +
+        '<div class="lt-welcome-themes" data-w="themes"></div>' +
+        '<div class="lt-welcome-opts">' +
+        '<label class="lt-check"><input type="checkbox" data-w="snow" /> снег и эффекты на сайте</label>' +
+        '<label class="lt-check"><input type="checkbox" data-w="pets" /> питомцы внизу страницы</label>' +
+        '<label class="lt-check"><input type="checkbox" data-w="lite" /> слабый компьютер: отключить анимации</label></div>' +
+        '<div class="lt-welcome-act"><button type="button" class="lt-btn" data-w="skip">Пропустить</button><button type="button" class="lt-btn primary" data-w="done">Готово</button></div>' +
+        '</div></div>');
+      const grid = ov.querySelector('[data-w="themes"]');
+      let picked = '';
+      STD_LIST.forEach((it) => {
+        const b = el('<button type="button" class="lt-wtheme"><span class="lt-cfg-dots"><i></i><i></i><i></i></span><b></b></button>');
+        const cols = [it.theme.bg, it.theme.ink, it.theme.accent];
+        b.querySelectorAll('i').forEach((d, k) => { d.style.background = cols[k]; });
+        b.querySelector('b').textContent = it.name;
+        b.addEventListener('click', () => {
+          picked = it.id; grid.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+          const res = T.applyConfig(state, { theme: it.theme }); emit(res.state);
+        });
+        grid.appendChild(b);
+      });
+      const cSnow = ov.querySelector('[data-w="snow"]'), cPets = ov.querySelector('[data-w="pets"]'), cLite = ov.querySelector('[data-w="lite"]');
+      cSnow.checked = state.siteSnow; cPets.checked = state.petsEnabled; cLite.checked = state.animations === false;
+      cSnow.addEventListener('change', () => change({ siteSnow: cSnow.checked }, false));
+      cPets.addEventListener('change', () => change({ petsEnabled: cPets.checked }, false));
+      cLite.addEventListener('change', () => change({ animations: !cLite.checked }, false));
+      const close = () => { ov.remove(); if (hasStore) chrome.storage.local.set({ [WEL_KEY]: 1 }); };
+      ov.querySelector('[data-w="skip"]').addEventListener('click', close);
+      ov.querySelector('[data-w="done"]').addEventListener('click', close);
+      wrap.appendChild(ov);
+    }
+    if (hasStore) chrome.storage.local.get(WEL_KEY, (d) => { if (!(d && d[WEL_KEY])) showWelcome(); });
     q('[data-role="cfg-save"]').addEventListener('click', () => {
       if (!hasStore) { cfgSay('Хранилище расширения недоступно.', 'err'); return; }
       readSaved((l) => {
@@ -1484,9 +1723,9 @@
       });
     });
     cfgName.addEventListener('keydown', (e) => { if (e.key === 'Enter') q('[data-role="cfg-save"]').click(); });
-    cfgList.addEventListener('click', (e) => {
+    const onCfgClick = (e) => {
       const btn = e.target.closest('button[data-act]'); if (!btn) return;
-      const row = btn.closest('.lt-cfg'); const it = savedCfgs.find((x) => x.id === row.dataset.id); if (!it) return;
+      const row = btn.closest('.lt-cfg'); const it = allCfgs().find((x) => x.id === row.dataset.id); if (!it) return;
       const act = btn.dataset.act;
       if (act === 'apply') {
         const res = T.applyConfig(state, { theme: it.theme });
@@ -1507,13 +1746,17 @@
         writeSaved(); renderSaved();
         cfgSay('Конфиг «' + it.name + '» удалён.', 'ok');
       }
-    });
+    };
+    cfgList.addEventListener('click', onCfgClick);
+    stdList.addEventListener('click', onCfgClick);
     if (hasStore && chrome.storage.onChanged) {
       chrome.storage.onChanged.addListener((ch, area) => { if (area === 'local' && ch[CFG_KEY]) loadSaved(); });
     }
     loadSaved();
 
     // ---- параллакс панели ----
+    const animSw = q('[data-role="anim-on"]');
+    animSw.addEventListener('change', () => change({ animations: animSw.checked }, false));
     const parSw = q('[data-role="panel-parallax"]');
     const parBox = q('[data-role="parallax-sliders"]');
     const parRow = el('<label class="lt-slider" data-key="panelParallaxPower"><span>Сила эффекта</span><output></output>' +
@@ -1524,7 +1767,8 @@
     const parReduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const parCur = { x: 0, y: 0 }, parTgt = { x: 0, y: 0 };
     let parRaf = 0;
-    function parOn() { return !!state.panelParallax && !parReduce; }
+    let parRc = null, sliderDrag = false;
+    function parOn() { return !!state.panelParallax && state.animations !== false && !parReduce && !sliderDrag; }
     function parApply() {
       const on = parOn();
       wrap.dataset.par = on ? 'on' : 'off';
@@ -1546,12 +1790,24 @@
     function parKick() { if (!parRaf) parRaf = requestAnimationFrame(parStep); }
     wrap.addEventListener('pointermove', (e) => {
       if (!parOn()) return;
-      const rc = wrap.getBoundingClientRect();
+      const rc = parRc || (parRc = wrap.getBoundingClientRect());
       parTgt.x = Math.max(-1, Math.min(1, ((e.clientX - rc.left) / rc.width - 0.5) * 2));
       parTgt.y = Math.max(-1, Math.min(1, ((e.clientY - rc.top) / rc.height - 0.5) * 2));
       parKick();
     }, { passive: true });
     wrap.addEventListener('pointerleave', () => { parTgt.x = 0; parTgt.y = 0; parKick(); });
+    wrap.addEventListener('pointerenter', () => { parRc = null; });
+    window.addEventListener('resize', () => { parRc = null; });
+    // пока тянут ползунок, всё «декоративное» замирает — вся мощность уходит на сам ползунок
+    function dragState(on) {
+      if (sliderDrag === on) return;
+      sliderDrag = on; wrap.dataset.drag = on ? '1' : '';
+      if (on) { parTgt.x = parTgt.y = 0; parApply(); }
+      freezeSnow(on);
+      window.dispatchEvent(new CustomEvent('lostik-drag', { detail: on }));
+    }
+    wrap.addEventListener('pointerdown', (e) => { if (e.target && e.target.type === 'range') dragState(true); }, true);
+    ['pointerup', 'pointercancel', 'blur'].forEach((n) => window.addEventListener(n, () => dragState(false), true));
     function syncParallax() {
       parSw.checked = state.panelParallax;
       parRow.querySelector('input').value = state.panelParallaxPower;
@@ -1566,6 +1822,8 @@
       if (typeof currentSiteDark === 'boolean') siteDark = currentSiteDark;
       const p = T.computePalette(state, siteDark);
       wrap.dataset.ui = p.mode;
+      wrap.dataset.anim = state.animations === false ? 'off' : 'on';
+      animSw.checked = state.animations !== false;
 
       enabled.checked = state.enabled;
       customChip.textContent = state.preset === 'custom' ? 'своя' : '';
@@ -1629,6 +1887,7 @@
       syncParallax();
       if (typeof updateInfo === 'function' && activeTab === 'config') updateInfo();
       wrap.style.opacity = state.enabled ? '1' : '.72';
+      refreshSnowCol();
     }
 
 
@@ -1652,10 +1911,13 @@
       return { x: Math.random() * W, y: anywhere ? Math.random() * H : -6, r: .6 + z * 1.9,
         v: 6 + z * 16, ph: Math.random() * 6.28, sw: 4 + Math.random() * 10, a: .25 + z * .55 };
     }
+    let snowCol = '236,232,240', frozen = false;
+    function refreshSnowCol() { snowCol = getComputedStyle(wrap).getPropertyValue('--p-snow').trim() || '236,232,240'; }
+    function freezeSnow(on) { frozen = on; if (!on && running && !raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
     function frame(t) {
-      if (!running) return;
+      if (!running || frozen) { raf = 0; return; }
       const dt = Math.min(.05, (t - last) / 1000 || .016); last = t;
-      const col = getComputedStyle(wrap).getPropertyValue('--p-snow').trim() || '236,232,240';
+      const col = snowCol;
       cx.clearRect(0, 0, W, H);
       for (const f of flakes) {
         f.y += f.v * dt; f.ph += dt * .8;
@@ -1669,7 +1931,7 @@
     let wantActive = opts.autoSnow !== false;
     function setActive(on) {
       wantActive = on;
-      runSnow(on && state.panelSnow);
+      runSnow(on && state.panelSnow && state.animations !== false);
       if (farmCtl && activeTab === 'game') { if (on) farmCtl.start(); else farmCtl.stop(); }
     }
     function runSnow(on) {
@@ -1677,13 +1939,13 @@
       if (on === running) return;
       running = on;
       cancelAnimationFrame(raf);
-      if (on) { resize(); last = performance.now(); raf = requestAnimationFrame(frame); }
+      if (on) { resize(); refreshSnowCol(); last = performance.now(); if (!frozen) raf = requestAnimationFrame(frame); }
       else cx.clearRect(0, 0, W, H);
     }
     function applySize() { const ww = wrap.getBoundingClientRect().width; wrap.dataset.size = ww < 620 ? 's' : ww < 900 ? 'l' : 'xl'; }
     if (window.ResizeObserver) new ResizeObserver(() => { applySize(); if (running) resize(); }).observe(wrap);
     applySize();
-    runSnow(wantActive && state.panelSnow);
+    runSnow(wantActive && state.panelSnow && state.animations !== false);
 
     sync(state, siteDark);
     return { sync, element: wrap, setActive };

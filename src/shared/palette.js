@@ -14,9 +14,9 @@
       name: 'Мягкий чёрный',
       mode: 'dark',
       bg: '#151515',
-      ink: '#d2cec9',
+      ink: '#e6e2dd',
       accent: '#c0a6a0',
-      softness: 45,
+      softness: 30,
       accentStrength: 50
     },
     {
@@ -107,9 +107,9 @@
     preset: 'soft-black',
     mode: 'dark',       // 'dark' | 'light' | 'auto' (следовать переключателю сайта)
     bg: '#151515',
-    ink: '#d2cec9',
+    ink: '#e6e2dd',
     accent: '#c0a6a0',
-    softness: 45,       // 0..100 — мягкость контраста
+    softness: 30,       // 0..100 — мягкость контраста
     accentStrength: 50, // 0..100 — насыщенность акцента
     textScale: 100,     // 85..125 — размер текста в %
     advanced: {},       // точные переопределения: rule, muted, control, error, online
@@ -142,12 +142,23 @@
     snowSize: 4,        // 1..10 размер
     snowOpacity: 80,    // 20..100 прозрачность
     snowWind: 0,        // -10..10 ветер
-    snowShape: 'mix',   // dot | flake | mix
+    snowShape: 'mix',   // dot flake crystal star heart petal leaf ring diamond spark mix mixall
+    fxType: 'snow',     // snow rain bubbles fireflies stars confetti embers
+    fxTrail: false,     // шлейф за курсором
+    fxGlow: false,      // свечение у курсора
+    fxRipple: false,    // круги от кликов
+    fxPalette: '',      // '' rainbow pastel warm cool mono — разноцветные частицы
+    fxSat: 100, fxContrast: 100, fxBright: 100, fxHue: 0, // цветокоррекция сайта
+    fxTint: '',         // '' warm cool rose green violet — цветовая вуаль
+    fxTintPower: 35,    // 0..100
+    fxVignette: 0,      // 0..100 затемнение по краям
+    fxGrain: 0,         // 0..100 плёночное зерно
     snowColor: '',      // '' = авто
     panelParallax: true, // параллакс в панели
     panelParallaxPower: 40, // 5..100 сила параллакса
     panelInk: '',       // свой цвет текста панели ('' = авто)
-    panelContrast: 50   // 0..100 контраст текста панели (50 = как есть)
+    panelContrast: 75,  // 0..100 контраст текста панели (50 = как есть)
+    animations: true    // false — отключить снег, питомцев, параллакс и анимации (для слабых ПК)
   };
 
   const ADVANCED_FIELDS = [
@@ -335,12 +346,24 @@
     s.snowSize = clamp(Math.round(numOr(s.snowSize, 4)), 1, 10);
     s.snowOpacity = clamp(Math.round(numOr(s.snowOpacity, 80)), 20, 100);
     s.snowWind = clamp(Math.round(numOr(s.snowWind, 0)), -10, 10);
-    s.snowShape = ['dot', 'flake', 'mix'].includes(s.snowShape) ? s.snowShape : 'mix';
+    s.snowShape = ['dot', 'flake', 'crystal', 'star', 'heart', 'petal', 'leaf', 'ring', 'diamond', 'spark', 'soft', 'cross', 'triangle', 'hex', 'moon', 'mix', 'mixall'].includes(s.snowShape) ? s.snowShape : 'mix';
+    s.fxType = ['snow', 'rain', 'bubbles', 'fireflies', 'stars', 'confetti', 'embers', 'aurora', 'meteors', 'fog', 'matrix', 'storm', 'sakura', 'leaves', 'hearts', 'lanterns', 'notes', 'bokeh', 'dust', 'fireworks', 'sunbeams', 'waves'].includes(s.fxType) ? s.fxType : 'snow';
+    s.fxTrail = s.fxTrail === true;
+    s.fxPalette = ['rainbow', 'pastel', 'warm', 'cool', 'mono'].includes(s.fxPalette) ? s.fxPalette : '';
+    s.fxSat = clamp(Math.round(numOr(s.fxSat, 100)), 0, 200); s.fxContrast = clamp(Math.round(numOr(s.fxContrast, 100)), 50, 150);
+    s.fxBright = clamp(Math.round(numOr(s.fxBright, 100)), 50, 150); s.fxHue = clamp(Math.round(numOr(s.fxHue, 0)), 0, 360);
+    s.fxGlow = s.fxGlow === true;
+    s.fxRipple = s.fxRipple === true;
+    s.fxTint = ['warm', 'cool', 'rose', 'green', 'violet', 'sepia', 'gold', 'ice', 'night', 'sunset'].includes(s.fxTint) ? s.fxTint : '';
+    s.fxTintPower = clamp(Math.round(numOr(s.fxTintPower, 35)), 0, 100);
+    s.fxVignette = clamp(Math.round(numOr(s.fxVignette, 0)), 0, 100);
+    s.fxGrain = clamp(Math.round(numOr(s.fxGrain, 0)), 0, 100);
     s.snowColor = sanitizeHex(s.snowColor) || '';
     s.panelParallax = s.panelParallax !== false;
     s.panelParallaxPower = clamp(Math.round(numOr(s.panelParallaxPower, 40)), 5, 100);
     s.panelInk = sanitizeHex(s.panelInk) || '';
-    s.panelContrast = clamp(Math.round(numOr(s.panelContrast, 50)), 0, 100);
+    s.animations = s.animations !== false;
+    s.panelContrast = clamp(Math.round(numOr(s.panelContrast, 75)), 0, 100);
     const adv = {};
     if (s.advanced && typeof s.advanced === 'object') {
       for (const field of ADVANCED_FIELDS) {
@@ -719,7 +742,23 @@
     return { state: next, summary: bits.join(' · ') };
   }
 
+  const STD_FLAG = 'lostikStdApplied';
+  function standardTheme(current) {
+    const d = { ...DEFAULTS };
+    ['customPets', 'bgImage', 'panelImage', 'animations'].forEach((k) => delete d[k]);
+    return normalize({ ...normalize(current || {}), ...d });
+  }
+  function ensureStandard(cb) {
+    if (typeof chrome === 'undefined' || !chrome.storage) { cb && cb(null); return; }
+    chrome.storage.local.get([STORAGE_KEY, STD_FLAG], (d) => {
+      if (d && d[STD_FLAG]) { cb && cb(null); return; }
+      const next = standardTheme(d && d[STORAGE_KEY]);
+      chrome.storage.local.set({ [STORAGE_KEY]: next, [STD_FLAG]: 1 }, () => cb && cb(next));
+    });
+  }
+
   const api = {
+    standardTheme, ensureStandard,
     buildConfig, parseConfig, applyConfig,
     readPetImage,
     STORAGE_KEY,
