@@ -27,7 +27,7 @@ fs.writeFileSync(file, JSON.stringify(manifest, null, 2) + '\n');
 NODE
 
 (cd "$CHROME_SRC" && zip -qr "$DIST/lostik-chrome-${VERSION}.zip" .)
-(cd "$FIREFOX_SRC" && zip -qr "$DIST/lostik-firefox-${VERSION}-unsigned.zip" .)
+(cd "$FIREFOX_SRC" && zip -qr "$DIST/lostik-firefox-${VERSION}-unsigned.xpi" .)
 
 echo "Built version ${VERSION}:"
 ls -lh "$DIST"/*.zip

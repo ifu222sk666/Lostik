@@ -45,7 +45,7 @@ jobs:
           name: lostik-${{ steps.meta.outputs.version }}-unsigned
           path: |
             dist/lostik-chrome-${{ steps.meta.outputs.version }}.zip
-            dist/lostik-firefox-${{ steps.meta.outputs.version }}-unsigned.zip
+            dist/lostik-firefox-${{ steps.meta.outputs.version }}-unsigned.xpi
           if-no-files-found: error
 
   sign-firefox:
