@@ -1,0 +1,112 @@
+name: Build & sign Firefox extension
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: 'AMO signing channel'
+        required: false
+        default: unlisted
+        type: choice
+        options:
+          - unlisted
+          - listed
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build packages
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.meta.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build Chrome and Firefox packages
+        id: meta
+        run: bash scripts/build.sh
+
+      - name: Lint Firefox package
+        run: npx --yes web-ext@latest lint --source-dir dist/firefox-source
+
+      - name: Upload unsigned packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: lostik-${{ steps.meta.outputs.version }}-unsigned
+          path: |
+            dist/lostik-chrome-${{ steps.meta.outputs.version }}.zip
+            dist/lostik-firefox-${{ steps.meta.outputs.version }}-unsigned.zip
+          if-no-files-found: error
+
+  sign-firefox:
+    name: Sign Firefox XPI
+    needs: build
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build Firefox source
+        run: bash scripts/build.sh
+
+      - name: Sign XPI through AMO
+        env:
+          AMO_API_KEY: ${{ secrets.AMO_API_KEY }}
+          AMO_API_SECRET: ${{ secrets.AMO_API_SECRET }}
+          AMO_CHANNEL: ${{ github.event.inputs.channel || 'unlisted' }}
+        run: |
+          if [ -z "$AMO_API_KEY" ] || [ -z "$AMO_API_SECRET" ]; then
+            echo "::warning title=AMO secrets are not configured::Add AMO_API_KEY and AMO_API_SECRET to repository secrets to sign the Firefox XPI."
+            exit 0
+          fi
+          mkdir -p dist/signed
+          npx --yes web-ext@latest sign \
+            --source-dir dist/firefox-source \
+            --artifacts-dir dist/signed \
+            --channel "$AMO_CHANNEL" \
+            --api-key "$AMO_API_KEY" \
+            --api-secret "$AMO_API_SECRET"
+          ls -lh dist/signed
+
+      - name: Upload signed XPI as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: lostik-firefox-signed-${{ github.run_number }}
+          path: dist/signed/*.xpi
+          if-no-files-found: ignore
+
+      - name: Publish release assets for version tags
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          tag="${GITHUB_REF_NAME}"
+          xpi="$(find dist/signed -name '*.xpi' -print -quit 2>/dev/null || true)"
+          assets=()
+          if [ -n "$xpi" ]; then assets+=("$xpi"); fi
+          chrome_zip="dist/lostik-chrome-${VERSION}.zip"
+          if [ -f "$chrome_zip" ]; then assets+=("$chrome_zip"); fi
+          if [ "${#assets[@]}" -eq 0 ]; then
+            echo "No release assets to publish."
+            exit 0
+          fi
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" "${assets[@]}" --clobber
+          else
+            gh release create "$tag" "${assets[@]}" --title "Lostik ${tag}" --generate-notes
+          fi

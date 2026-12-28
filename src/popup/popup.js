@@ -19,28 +19,28 @@
     openPetPicker: () => {
       if (!chrome.windows || !chrome.windows.create) return;
       chrome.windows.create({
-        url: chrome.runtime.getURL('picker.html?mode=pets'),
+        url: chrome.runtime.getURL('src/picker/picker.html?mode=pets'),
         type: 'popup', width: 360, height: 240, focused: true
       });
     },
     openConfigPicker: () => {
       if (!chrome.windows || !chrome.windows.create) return;
       chrome.windows.create({
-        url: chrome.runtime.getURL('picker.html?mode=config'),
+        url: chrome.runtime.getURL('src/picker/picker.html?mode=config'),
         type: 'popup', width: 360, height: 240, focused: true
       });
     },
     openPanelPicker: () => {
       if (!chrome.windows || !chrome.windows.create) return;
       chrome.windows.create({
-        url: chrome.runtime.getURL('picker.html?mode=panel'),
+        url: chrome.runtime.getURL('src/picker/picker.html?mode=panel'),
         type: 'popup', width: 340, height: 210, focused: true
       });
     },
     openBgPicker: () => {
       if (!chrome.windows || !chrome.windows.create) return;
       chrome.windows.create({
-        url: chrome.runtime.getURL('picker.html'),
+        url: chrome.runtime.getURL('src/picker/picker.html'),
         type: 'popup',
         width: 340,
         height: 210,
